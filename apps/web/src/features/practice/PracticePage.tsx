@@ -1,5 +1,6 @@
 import { useState } from "react"
 import { passages } from "./passage"
+import PassageRecorder from "./PassageRecorder"
 
 export default function PracticePage() {
 	const [passageIndex, setPassageIndex] = useState(0)
@@ -10,6 +11,7 @@ export default function PracticePage() {
 		<main>
 			<h1>Accent Practice</h1>
 			<p>{passages[passageIndex]}</p>
+			<PassageRecorder />
 			<button onClick={() => setPassageIndex(i => (i + 1)% passages.length)}>
 				Next passage
 			</button>
