@@ -1,4 +1,4 @@
-import { useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 
 export default function PassageRecorder() {
     const recorderRef = useRef<MediaRecorder | null>(null)
@@ -16,9 +16,9 @@ export default function PassageRecorder() {
             recorder.addEventListener("dataavailable", (event) => {
                 if(event.data.size > 0) {
                     setAudioUrl(URL.createObjectURL(event.data))
-                    
                 }
             })
+
             recorder.start()
             recorderRef.current = recorder
         } catch (error) {
@@ -26,6 +26,13 @@ export default function PassageRecorder() {
             setIsStartDisabled(false)
             console.error("Could not start recording:", error)
         }
+        useEffect(() => {
+            return () => {
+                if(audioUrl) {
+                    URL.revokeObjectURL(audioUrl)
+                }
+            }
+        }, [audioUrl])
     }
 
     function handleStopRecording() {
