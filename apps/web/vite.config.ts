@@ -6,8 +6,8 @@ export default defineConfig({
   plugins: [react()],
   server: {
     proxy: {
-      '/antiforgery-token': 'http://localhost:5071',
-      '/recordings': 'http://localhost:5071',
+      '/antiforgery-token': 'https://localhost:7269',
+      '/recordings': 'https://localhost:7269',
     },
   },
 })
