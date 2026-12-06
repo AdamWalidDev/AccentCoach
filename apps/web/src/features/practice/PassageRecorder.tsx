@@ -110,7 +110,7 @@ export default function PassageRecorder() {
     }
 
     return (
-        <section>
+        <section className="recorder-section">
             <h2>Passage Recorder</h2>
             <button onClick={handleStartRecording} disabled={status !== "idle"} className="start-recording">Start Recording</button>
             <button onClick={handleStopRecording} disabled={status !== "recording"} className="stop-recording">Stop Recording</button>
