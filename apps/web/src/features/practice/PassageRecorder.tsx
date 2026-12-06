@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react"
+import "./PracticePage.css"
 
 type RecorderStatus = "idle" | "starting" | "recording" | "uploading"
 
@@ -111,8 +112,8 @@ export default function PassageRecorder() {
     return (
         <section>
             <h2>Passage Recorder</h2>
-            <button onClick={handleStartRecording} disabled={status !== "idle"}>Start Recording</button>
-            <button onClick={handleStopRecording} disabled={status !== "recording"}>Stop Recording</button>
+            <button onClick={handleStartRecording} disabled={status !== "idle"} className="start-recording">Start Recording</button>
+            <button onClick={handleStopRecording} disabled={status !== "recording"} className="stop-recording">Stop Recording</button>
             {audioUrl && <audio src={audioUrl} controls />}
             <button onClick={handleUpload} disabled={!audioBlob || status !== "idle"}>
                 {status === "uploading" ? "Uploading…" : "Upload Recording"}

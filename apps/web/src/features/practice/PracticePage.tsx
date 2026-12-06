@@ -8,7 +8,7 @@ export default function PracticePage() {
 	
 	return (
 	
-		<main>
+		<main className="main-content">
 			<h1>Accent Practice</h1>
 			<p>{passages[passageIndex]}</p>
 			<PassageRecorder />
