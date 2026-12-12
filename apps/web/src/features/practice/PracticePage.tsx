@@ -2,8 +2,6 @@ import { useState } from "react"
 import { passages } from "./passage"
 import PassageRecorder, { type RecorderStatus } from "./PassageRecorder"
 
-
-
 export default function PracticePage() {
 	const [status, setStatus] = useState<RecorderStatus>("idle")
 	const [passageIndex, setPassageIndex] = useState(0)
@@ -29,8 +27,13 @@ export default function PracticePage() {
 					{passage.difficulty} <span aria-hidden="true">•</span> {wordCount} {wordCount === 1 ? "word" : "words"}
 				</p>
 			</header>
-			<p className="practice-text">{passage.text}</p>
-			<PassageRecorder passage={passage.text} status={status} onStatusChange={setStatus} />
+
+			<section className="practice-card">
+				<h2 className="practice-card-title">Reading passage</h2>
+				<p className="practice-text">{passage.text}</p>
+				<PassageRecorder passage={passage.text} status={status} onStatusChange={setStatus} />
+			</section>
+
 			<button
 				disabled={status !== "idle"}
 				onClick={() => setPassageIndex(i => (i + 1) % passages.length)}
