@@ -6,10 +6,17 @@ export default function PracticePage() {
 	const [status, setStatus] = useState<RecorderStatus>("idle")
 	const [passageIndex, setPassageIndex] = useState(0)
 	const passage = passages[passageIndex]
+	const wordCount = passage.text.match(/\S+/g)?.length ?? 0
 
 	return (
 		<main className="main-content">
-			<h1>Accent Practice</h1>
+			<header className="lesson-banner" aria-live="polite" aria-atomic="true">
+				<p className="lesson-label">DAILY PRACTICE</p>
+				<h1>{passage.title}</h1>
+				<p className="lesson-meta">
+					{passage.difficulty} <span aria-hidden="true">•</span> {wordCount} {wordCount === 1 ? "word" : "words"}
+				</p>
+			</header>
 			<p className="practice-text">{passage.text}</p>
 			<PassageRecorder passage={passage.text} status={status} onStatusChange={setStatus} />
 			<button
