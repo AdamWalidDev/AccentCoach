@@ -1,4 +1,31 @@
-export const passages: string[] = ["It started raining just as I left the house. I ran back for my jacket, and the cat slipped out.",
-  "Are you taking the train on Friday, or would you like a lift? I’m leaving around eight.",
-  "I asked for a small coffee, but they gave me a large one. I think I’ll be awake all afternoon.",
+export const passages: Passage[] = [
+  {
+    id: 1,
+    title: "A rainy day",
+    difficulty: "Beginner",
+    text: "It was a rainy day. The streets were wet and the sky was gray. People hurried to find shelter from the rain.",
+    image: "rainy_day.jpg",
+  },
+  {
+    id: 2,
+    title: "The mountain hike",
+    difficulty: "Intermediate",
+    text: "The trail was challenging, but the view from the top was worth every step. The sun broke through the clouds, casting a golden glow over the landscape.",
+    image: "mountain_hike.jpg",
+  },
+  {
+    id: 3,
+    title: "The city at night",
+    difficulty: "Advanced",
+    text: "The city lights flickered in the darkness. The streets were alive with the sounds of traffic and the hum of life.",
+    image: "city_at_night.jpg",
+  },
 ]
+
+export type Passage = {
+  id: number;
+  title: string;
+  difficulty: "Beginner" | "Intermediate" | "Advanced";
+  text: string;
+  image: string;
+  audio?: string;};
