@@ -2,13 +2,16 @@ import { useEffect, useRef, useState } from "react"
 import "./PracticePage.css"
 
 type RecorderStatus = "idle" | "starting" | "recording" | "uploading"
+type Recording = { audio: Blob; passage: string }
 
-export default function PassageRecorder() {
+export default function PassageRecorder({ passage }: { passage: string }) {
     const recorderRef = useRef<MediaRecorder | null>(null)
     const [status, setStatus] = useState<RecorderStatus>("idle")
     const [audioUrl, setAudioUrl] = useState("")
-    const [audioBlob, setAudioBlob] = useState<Blob | null>(null)
+    const [recording, setRecording] = useState<Recording | null>(null)
     const [message, setMessage] = useState("")
+
+    const audioBlob = recording?.passage === passage ? recording.audio : null
 
     useEffect(() => {
         return () => {
@@ -29,7 +32,7 @@ export default function PassageRecorder() {
             recorder.addEventListener("dataavailable", (event) => {
                 if (recorderRef.current === recorder && event.data.size > 0) {
                     setAudioUrl(URL.createObjectURL(event.data))
-                    setAudioBlob(event.data)
+                    setRecording({ audio: event.data, passage })
                 }
             })
             recorder.addEventListener("stop", () => {
@@ -41,7 +44,7 @@ export default function PassageRecorder() {
             recorder.start()
             recorderRef.current = recorder
             setAudioUrl("")
-            setAudioBlob(null)
+            setRecording(null)
             setStatus("recording")
         } catch (error) {
             stream?.getTracks().forEach((track) => track.stop())
@@ -114,7 +117,7 @@ export default function PassageRecorder() {
             <h2>Passage Recorder</h2>
             <button onClick={handleStartRecording} disabled={status !== "idle"} className="start-recording">Start Recording</button>
             <button onClick={handleStopRecording} disabled={status !== "recording"} className="stop-recording">Stop Recording</button>
-            {audioUrl && <audio src={audioUrl} controls />}
+            {audioBlob && audioUrl && <audio src={audioUrl} controls />}
             <button onClick={handleUpload} disabled={!audioBlob || status !== "idle"}>
                 {status === "uploading" ? "Uploading…" : "Upload Recording"}
             </button>
