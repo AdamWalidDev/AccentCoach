@@ -10,8 +10,8 @@ export default function PracticePage() {
 	return (
 		<main className="main-content">
 			<h1>Accent Practice</h1>
-			<p className="practice-text">{passage}</p>
-			<PassageRecorder passage={passage} status={status} onStatusChange={setStatus} />
+			<p className="practice-text">{passage.text}</p>
+			<PassageRecorder passage={passage.text} status={status} onStatusChange={setStatus} />
 			<button
 				disabled={status !== "idle"}
 				onClick={() => setPassageIndex(i => (i + 1) % passages.length)}
