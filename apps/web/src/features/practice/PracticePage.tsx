@@ -2,6 +2,8 @@ import { useState } from "react"
 import { passages } from "./passage"
 import PassageRecorder, { type RecorderStatus } from "./PassageRecorder"
 
+
+
 export default function PracticePage() {
 	const [status, setStatus] = useState<RecorderStatus>("idle")
 	const [passageIndex, setPassageIndex] = useState(0)
@@ -10,7 +12,17 @@ export default function PracticePage() {
 
 	return (
 		<main className="main-content">
-			<header className="lesson-banner" aria-live="polite" aria-atomic="true">
+			<header
+				className="lesson-banner"
+				aria-live="polite"
+				aria-atomic="true"
+				style={{
+					backgroundImage: `url(/images/${passage.image})`,
+					backgroundSize: "contain",
+					backgroundPosition: "right bottom",
+					backgroundRepeat: "no-repeat",
+				}}
+			>
 				<p className="lesson-label">DAILY PRACTICE</p>
 				<h1>{passage.title}</h1>
 				<p className="lesson-meta">
