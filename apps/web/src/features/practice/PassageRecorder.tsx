@@ -1,12 +1,16 @@
 import { useEffect, useRef, useState } from "react"
 import "./PracticePage.css"
 
-type RecorderStatus = "idle" | "starting" | "recording" | "uploading"
+export type RecorderStatus = "idle" | "starting" | "recording" | "uploading"
 type Recording = { audio: Blob; passage: string }
+type PassageRecorderProps = {
+    passage: string
+    status: RecorderStatus
+    onStatusChange: (status: RecorderStatus) => void
+}
 
-export default function PassageRecorder({ passage }: { passage: string }) {
+export default function PassageRecorder({ passage, status, onStatusChange }: PassageRecorderProps) {
     const recorderRef = useRef<MediaRecorder | null>(null)
-    const [status, setStatus] = useState<RecorderStatus>("idle")
     const [audioUrl, setAudioUrl] = useState("")
     const [recording, setRecording] = useState<Recording | null>(null)
     const [message, setMessage] = useState("")
@@ -22,7 +26,7 @@ export default function PassageRecorder({ passage }: { passage: string }) {
     }, [audioUrl])
 
     async function handleStartRecording() {
-        setStatus("starting")
+        onStatusChange("starting")
         setMessage("")
         let stream: MediaStream | null = null
 
@@ -38,17 +42,17 @@ export default function PassageRecorder({ passage }: { passage: string }) {
             recorder.addEventListener("stop", () => {
                 recorder.stream.getTracks().forEach((track) => track.stop())
                 recorderRef.current = null
-                setStatus("idle")
+                onStatusChange("idle")
             })
 
             recorder.start()
             recorderRef.current = recorder
             setAudioUrl("")
             setRecording(null)
-            setStatus("recording")
+            onStatusChange("recording")
         } catch (error) {
             stream?.getTracks().forEach((track) => track.stop())
-            setStatus("idle")
+            onStatusChange("idle")
             setMessage("Could not start recording. Check your microphone permissions.")
             console.error("Could not start recording:", error)
         }
@@ -80,7 +84,7 @@ export default function PassageRecorder({ passage }: { passage: string }) {
     async function handleUpload() {
         if (!audioBlob || status !== "idle") return
 
-        setStatus("uploading")
+        onStatusChange("uploading")
         setMessage("")
 
         try {
@@ -108,7 +112,7 @@ export default function PassageRecorder({ passage }: { passage: string }) {
             setMessage("Upload failed. Please try again.")
             console.error("Error uploading recording:", error)
         } finally {
-            setStatus("idle")
+            onStatusChange("idle")
         }
     }
 

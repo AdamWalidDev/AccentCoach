@@ -1,24 +1,23 @@
 import { useState } from "react"
 import { passages } from "./passage"
-import PassageRecorder from "./PassageRecorder"
+import PassageRecorder, { type RecorderStatus } from "./PassageRecorder"
 
 export default function PracticePage() {
+	const [status, setStatus] = useState<RecorderStatus>("idle")
 	const [passageIndex, setPassageIndex] = useState(0)
-	
-	
+	const passage = passages[passageIndex]
+
 	return (
-	
 		<main className="main-content">
 			<h1>Accent Practice</h1>
-			<p className="practice-text">{passages[passageIndex]}</p>
-			<PassageRecorder passage={passages[passageIndex]} />
-			<button onClick={() => setPassageIndex(i => (i + 1)% passages.length)}>
+			<p className="practice-text">{passage}</p>
+			<PassageRecorder passage={passage} status={status} onStatusChange={setStatus} />
+			<button
+				disabled={status !== "idle"}
+				onClick={() => setPassageIndex(i => (i + 1) % passages.length)}
+			>
 				Next passage
 			</button>
 		</main>
 	)
 }
-
-
-
-
