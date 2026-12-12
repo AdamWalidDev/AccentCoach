@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react"
 import "./PracticePage.css"
+import Waveform from "./Waveform"
 
 export type RecorderStatus = "idle" | "starting" | "recording" | "uploading"
 type Recording = { audio: Blob; passage: string }
@@ -15,6 +16,7 @@ export default function PassageRecorder({ passage, status, onStatusChange }: Pas
     const [recording, setRecording] = useState<Recording | null>(null)
     const [message, setMessage] = useState("")
 
+    const isRecording = status === "recording"
     const audioBlob = recording?.passage === passage ? recording.audio : null
 
     useEffect(() => {
@@ -118,9 +120,33 @@ export default function PassageRecorder({ passage, status, onStatusChange }: Pas
 
     return (
         <section className="recorder-section">
-            <h2>Passage Recorder</h2>
-            <button onClick={handleStartRecording} disabled={status !== "idle"} className="start-recording">Start Recording</button>
-            <button onClick={handleStopRecording} disabled={status !== "recording"} className="stop-recording">Stop Recording</button>
+            <h2>Your Recording</h2>
+            <button
+                type="button"
+                onClick={isRecording ? handleStopRecording : handleStartRecording}
+                disabled={status === "starting" || status === "uploading"}
+                className={isRecording ? "stop-recording" : "start-recording"}
+            >
+                {!isRecording && (
+                    <svg
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        aria-hidden="true"
+                    >
+                        <rect x="9" y="2" width="6" height="13" rx="3" />
+                        <path d="M5 10v2a7 7 0 0 0 14 0v-2" />
+                        <path d="M12 19v3M8 22h8" />
+                    </svg>
+                )}
+                {isRecording ? "Stop recording" : audioBlob ? "Record again" : "Start recording"}
+                
+            </button>
+            {audioBlob && <Waveform audioBlob={audioBlob} />}
             {audioBlob && audioUrl && <audio src={audioUrl} controls />}
             <button onClick={handleUpload} disabled={!audioBlob || status !== "idle"}>
                 {status === "uploading" ? "Uploading…" : "Upload Recording"}
