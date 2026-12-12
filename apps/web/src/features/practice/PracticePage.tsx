@@ -11,7 +11,7 @@ export default function PracticePage() {
 		<main className="main-content">
 			<h1>Accent Practice</h1>
 			<p className="practice-text">{passages[passageIndex]}</p>
-			<PassageRecorder />
+			<PassageRecorder passage={passages[passageIndex]} />
 			<button onClick={() => setPassageIndex(i => (i + 1)% passages.length)}>
 				Next passage
 			</button>
