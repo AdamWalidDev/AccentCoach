@@ -44,14 +44,16 @@
 }
 
 .practice-text {
-    font-size: 18px;
-    line-height: 1.6;
+    
+    
     text-align: left;
-    color: var(--text-h);
-    background-color: var(--code-bg);
-    padding: 20px;
-    border-radius: 16px;
-    border: 1px solid var(--border);
+    font-family: georgia, serif;
+    font-size: 1.5rem;
+    line-height: 1.4;
+    color: #0b132b;
+    border-block: 1px solid #d6d3ce;
+    padding-block: 16px;
+    
 }
 
 .recorder-section {
@@ -91,4 +93,22 @@
     align-items: center;
     gap: 0.75rem;
     font-size: 0.9375rem;
+}
+
+.practice-card {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    background-color: white;
+    border: 1px solid #d6d3ce;
+    border-radius: 16px;
+    padding: 16px;
+    text-align: left;
+}
+
+.practice-card h2 {
+    color: #0b132b;
+    font-size: 1.125rem;
+    font-weight: 700;
+    margin: 0;
 }
