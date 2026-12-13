@@ -12,9 +12,11 @@ type PassageRecorderProps = {
 
 export default function PassageRecorder({ passage, status, onStatusChange }: PassageRecorderProps) {
     const recorderRef = useRef<MediaRecorder | null>(null)
+    const audioRef = useRef<HTMLAudioElement>(null)
     const [audioUrl, setAudioUrl] = useState("")
     const [recording, setRecording] = useState<Recording | null>(null)
     const [message, setMessage] = useState("")
+    const [isPlaying, setIsPlaying] = useState(false)
 
     const isRecording = status === "recording"
     const audioBlob = recording?.passage === passage ? recording.audio : null
@@ -28,6 +30,7 @@ export default function PassageRecorder({ passage, status, onStatusChange }: Pas
     }, [audioUrl])
 
     async function handleStartRecording() {
+        audioRef.current?.pause()
         onStatusChange("starting")
         setMessage("")
         let stream: MediaStream | null = null
@@ -65,6 +68,21 @@ export default function PassageRecorder({ passage, status, onStatusChange }: Pas
 
         if (recorder && recorder.state !== "inactive") {
             recorder.stop()
+        }
+    }
+
+    async function handlePlayPause() {
+        const audio = audioRef.current
+        if (!audio) return
+
+        try {
+            if (audio.paused) {
+                await audio.play()
+            } else {
+                audio.pause()
+            }
+        } catch (error) {
+            console.error("Could not control playback:", error)
         }
     }
 
@@ -144,10 +162,47 @@ export default function PassageRecorder({ passage, status, onStatusChange }: Pas
                     </svg>
                 )}
                 {isRecording ? "Stop recording" : audioBlob ? "Record again" : "Start recording"}
-                
             </button>
-            {audioBlob && <Waveform audioBlob={audioBlob} />}
-            {audioBlob && audioUrl && <audio src={audioUrl} controls />}
+            {audioBlob && audioUrl && (
+                <>
+                    <div className="playback-row">
+                        <button
+                            type="button"
+                            className="play-pause"
+                            onClick={handlePlayPause}
+                            aria-label={isPlaying ? "Pause recording" : "Play recording"}
+                        >
+                            <svg
+                                width="24"
+                                height="24"
+                                viewBox="0 0 24 24"
+                                fill="currentColor"
+                                aria-hidden="true"
+                            >
+                                {isPlaying ? (
+                                    <>
+                                        <rect x="6" y="4" width="4" height="16" rx="1" />
+                                        <rect x="14" y="4" width="4" height="16" rx="1" />
+                                    </>
+                                ) : (
+                                    <path d="M7 4L20 12L7 20Z" />
+                                )}
+                            </svg>
+                        </button>
+                        <Waveform audioBlob={audioBlob} />
+                    </div>
+                    <audio
+                        ref={audioRef}
+                        src={audioUrl}
+                        controls
+                        onLoadStart={() => setIsPlaying(false)}
+                        onPlay={() => setIsPlaying(true)}
+                        onPause={() => setIsPlaying(false)}
+                        onEnded={() => setIsPlaying(false)}
+                        onError={() => setIsPlaying(false)}
+                    />
+                </>
+            )}
             <button onClick={handleUpload} disabled={!audioBlob || status !== "idle"}>
                 {status === "uploading" ? "Uploading…" : "Upload Recording"}
             </button>
