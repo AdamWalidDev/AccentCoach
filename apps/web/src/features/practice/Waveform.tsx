@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 
-export default function Waveform({ audioBlob }: { audioBlob: Blob }) {
+export default function Waveform({ audioBlob, progress }: { audioBlob: Blob; progress: number }) {
     const [bars, setBars] = useState<number[]>([])
 
     useEffect(() => {
@@ -48,7 +48,7 @@ export default function Waveform({ audioBlob }: { audioBlob: Blob }) {
                     y={(40 - height) / 2}
                     width="4"
                     height={height}
-                    fill="#f34708"
+                    fill={index < progress * bars.length ? "#f34708" : "#c8c8d0"}
                     rx={2}
                 />
             ))}

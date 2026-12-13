@@ -30,6 +30,7 @@ export default function PassageRecorder({ passage, status, onStatusChange }: Pas
 
     const isRecording = status === "recording"
     const audioBlob = recording?.passage === passage ? recording.audio : null
+    const progress = duration > 0 ? currentTime / duration : 0
 
     useEffect(() => {
         return () => {
@@ -199,7 +200,7 @@ export default function PassageRecorder({ passage, status, onStatusChange }: Pas
                                 )}
                             </svg>
                         </button>
-                        <Waveform audioBlob={audioBlob} />
+                        <Waveform audioBlob={audioBlob} progress={progress} />
                         <span>{formatTime(currentTime)} / {formatTime(duration)}</span>
                     </div>
                     <audio
@@ -207,7 +208,6 @@ export default function PassageRecorder({ passage, status, onStatusChange }: Pas
                         onDurationChange={(event) => setDuration(event.currentTarget?.duration)}
                         ref={audioRef}
                         src={audioUrl}
-                        controls
                         onLoadStart={() => {
                             setIsPlaying(false)
                             setCurrentTime(0)
