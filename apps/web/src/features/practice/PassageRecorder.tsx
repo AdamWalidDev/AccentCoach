@@ -10,6 +10,14 @@ type PassageRecorderProps = {
     onStatusChange: (status: RecorderStatus) => void
 }
 
+function formatTime(seconds: number): string {
+    if (!Number.isFinite(seconds)) return "--:--"
+
+    const minutes = Math.floor(seconds / 60)
+    const remainingSeconds = Math.floor(seconds % 60)
+    return `${minutes}:${remainingSeconds.toString().padStart(2, "0")}`
+}
+
 export default function PassageRecorder({ passage, status, onStatusChange }: PassageRecorderProps) {
     const recorderRef = useRef<MediaRecorder | null>(null)
     const audioRef = useRef<HTMLAudioElement>(null)
@@ -17,6 +25,8 @@ export default function PassageRecorder({ passage, status, onStatusChange }: Pas
     const [recording, setRecording] = useState<Recording | null>(null)
     const [message, setMessage] = useState("")
     const [isPlaying, setIsPlaying] = useState(false)
+    const [currentTime, setCurrentTime] = useState(0)
+    const [duration, setDuration] = useState(0)
 
     const isRecording = status === "recording"
     const audioBlob = recording?.passage === passage ? recording.audio : null
@@ -190,12 +200,19 @@ export default function PassageRecorder({ passage, status, onStatusChange }: Pas
                             </svg>
                         </button>
                         <Waveform audioBlob={audioBlob} />
+                        <span>{formatTime(currentTime)} / {formatTime(duration)}</span>
                     </div>
                     <audio
+                        onTimeUpdate={(event) => setCurrentTime(event.currentTarget?.currentTime)}
+                        onDurationChange={(event) => setDuration(event.currentTarget?.duration)}
                         ref={audioRef}
                         src={audioUrl}
                         controls
-                        onLoadStart={() => setIsPlaying(false)}
+                        onLoadStart={() => {
+                            setIsPlaying(false)
+                            setCurrentTime(0)
+                            setDuration(0)
+                        }}
                         onPlay={() => setIsPlaying(true)}
                         onPause={() => setIsPlaying(false)}
                         onEnded={() => setIsPlaying(false)}
