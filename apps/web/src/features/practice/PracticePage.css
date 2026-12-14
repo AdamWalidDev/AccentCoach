@@ -75,6 +75,29 @@
     flex-wrap: wrap;
 }
 
+.recorder-actions:not(.has-recording) .start-recording {
+    width: 100%;
+}
+
+.recorder-actions:not(.has-recording) .next-passage {
+    margin-left: auto;
+    color: #c73b06;
+}
+
+.idle-waveform {
+    flex: 0 0 100%;
+    display: flex;
+    justify-content: center;
+    padding-block: 32px;
+}
+
+.idle-waveform svg {
+    display: block;
+    width: min(100%, 320px);
+    height: auto;
+    color: #f34708;
+}
+
 .main-content .recorder-section button {
     margin: 0;
 }
