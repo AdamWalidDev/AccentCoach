@@ -3,6 +3,8 @@ import "./PracticePage.css"
 import IdleWaveform from "./IdleWaveform"
 import Waveform from "./Waveform"
 
+const uploadsEnabled = import.meta.env.DEV || import.meta.env.VITE_ENABLE_UPLOAD === "true"
+
 export type RecorderStatus = "idle" | "starting" | "recording" | "uploading"
 type Recording = { audio: Blob; passage: string }
 type PassageRecorderProps = {
@@ -119,7 +121,7 @@ export default function PassageRecorder({ passage, status, onStatusChange, child
     }, [])
 
     async function handleUpload() {
-        if (!audioBlob || status !== "idle") return
+        if (!uploadsEnabled || !audioBlob || status !== "idle") return
 
         onStatusChange("uploading")
         setMessage("")
@@ -155,11 +157,16 @@ export default function PassageRecorder({ passage, status, onStatusChange, child
 
     return (
         <section className="recorder-section">
+            {!uploadsEnabled && (
+                <p>Early preview: record and listen back in your browser. Uploads and AI feedback are coming next.</p>
+            )}
             {audioBlob && audioUrl && (
                 <>
-                    <button onClick={handleUpload} disabled={!audioBlob || status !== "idle"}>
-                        {status === "uploading" ? "Uploading…" : "Upload Recording"}
-                    </button>
+                    {uploadsEnabled && (
+                        <button onClick={handleUpload} disabled={!audioBlob || status !== "idle"}>
+                            {status === "uploading" ? "Uploading…" : "Upload Recording"}
+                        </button>
+                    )}
                     <h2>Your Recording</h2>
                     <div className="playback-row">
                         <button
