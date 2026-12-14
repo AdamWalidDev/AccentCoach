@@ -31,15 +31,21 @@ export default function PracticePage() {
 			<section className="practice-card">
 				<h2 className="practice-card-title">Reading passage</h2>
 				<p className="practice-text">{passage.text}</p>
-				<PassageRecorder passage={passage.text} status={status} onStatusChange={setStatus} />
+				<PassageRecorder
+					key={passageIndex}
+					passage={passage.text}
+					status={status}
+					onStatusChange={setStatus}
+				>
+					<button
+						className="next-passage"
+						disabled={status !== "idle"}
+						onClick={() => setPassageIndex(i => (i + 1) % passages.length)}
+					>
+						Next passage <span aria-hidden="true">→</span>
+					</button>
+				</PassageRecorder>
 			</section>
-
-			<button
-				disabled={status !== "idle"}
-				onClick={() => setPassageIndex(i => (i + 1) % passages.length)}
-			>
-				Next passage
-			</button>
 		</main>
 	)
 }
