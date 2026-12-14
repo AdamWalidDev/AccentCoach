@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react"
 import "./PracticePage.css"
+import IdleWaveform from "./IdleWaveform"
 import Waveform from "./Waveform"
 
 export type RecorderStatus = "idle" | "starting" | "recording" | "uploading"
@@ -24,6 +25,7 @@ export default function PassageRecorder({ passage, status, onStatusChange, child
     const audioRef = useRef<HTMLAudioElement>(null)
     const [audioUrl, setAudioUrl] = useState("")
     const [recording, setRecording] = useState<Recording | null>(null)
+    const [microphoneStream, setMicrophoneStream] = useState<MediaStream | null>(null)
     const [message, setMessage] = useState("")
     const [isPlaying, setIsPlaying] = useState(false)
     const [currentTime, setCurrentTime] = useState(0)
@@ -59,16 +61,19 @@ export default function PassageRecorder({ passage, status, onStatusChange, child
             recorder.addEventListener("stop", () => {
                 recorder.stream.getTracks().forEach((track) => track.stop())
                 recorderRef.current = null
+                setMicrophoneStream(null)
                 onStatusChange("idle")
             })
 
             recorder.start()
             recorderRef.current = recorder
+            setMicrophoneStream(stream)
             setAudioUrl("")
             setRecording(null)
             onStatusChange("recording")
         } catch (error) {
             stream?.getTracks().forEach((track) => track.stop())
+            setMicrophoneStream(null)
             onStatusChange("idle")
             setMessage("Could not start recording. Check your microphone permissions.")
             console.error("Could not start recording:", error)
@@ -200,7 +205,9 @@ export default function PassageRecorder({ passage, status, onStatusChange, child
                     />
                 </>
             )}
-            <div className="recorder-actions">
+            <div className={`recorder-actions${audioBlob ? " has-recording" : ""}`}>
+                {!audioBlob && children}
+                {!audioBlob && <IdleWaveform stream={isRecording ? microphoneStream : null} />}
                 <button
                     type="button"
                     onClick={isRecording ? handleStopRecording : handleStartRecording}
@@ -225,7 +232,7 @@ export default function PassageRecorder({ passage, status, onStatusChange, child
                     )}
                     {isRecording ? "Stop recording" : audioBlob ? "Record again" : "Start recording"}
                 </button>
-                {children}
+                {audioBlob && children}
             </div>
             <p role="status">{message}</p>
         </section>
