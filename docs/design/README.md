@@ -1,7 +1,27 @@
 # AccentCoach practice screen
 
-Both views show “The coastal drive” after the learner has recorded a take.
-Select a screenshot to see it at full size.
+## Before and after recording
+
+The two phones show the same lesson at different points in practice. Keep the
+banner and passage in place so the learner can find the word they just read.
+
+[![The coastal drive on mobile before recording, with a large Start recording button, and after recording, with playback and feedback on “three”](coastal-drive-before-after.png)](coastal-drive-before-after.png)
+
+- **Before the first take**, show the passage on a peach card with **Listen to
+  example**. Place **Next passage** below the card, followed by the idle orange
+  waveform and a full-width **Start recording** button.
+- **Once a take is available**, show **Your recording** below the passage.
+  Include a play button, waveform, elapsed time and total duration.
+- **When feedback arrives**, highlight the relevant word in the passage and
+  reveal **Coach feedback** on the same page. For “three”, show a tip about the
+  “th” sound. Let learners compare their pronunciation of that word (**You**)
+  with the model pronunciation (**Example**).
+
+## Mobile and desktop after recording
+
+On mobile, place **Record again** and **Next passage** together in the bottom
+bar. On desktop, keep them at the bottom of the reading card, beside the
+feedback panel. Select a screenshot to see it at full size.
 
 | Mobile | Desktop |
 | --- | --- |

@@ -14,16 +14,21 @@ explicitly ask you to do that work.
 
 ## Practice screen design
 
-When working on the practice screen, open both [design references](docs/design/README.md).
-They show the intended design for the same lesson at two screen sizes.
+Before changing the practice screen, read the [design guide](docs/design/README.md)
+and open the [before-and-after comparison](docs/design/coastal-drive-before-after.png)
+along with the mobile and desktop references below.
+Keep the same lesson, illustrated banner and large serif passage on screen as
+the learner moves from reading to feedback.
 
-- [Mobile](docs/design/coastal-drive-mobile.png) stacks the reading and recording
-  card above coach feedback. Keep the two actions together in a bottom bar.
-- [Desktop](docs/design/coastal-drive-desktop.png) places the reading and
-  recording card on the left and coach feedback on the right. Put both actions
-  at the bottom of the left card.
+- **Before the first take**, use a peach reading card, an idle waveform and a
+  prominent **Start recording** button. Leave the passage unmarked.
+- **After recording**, show playback for the take. When feedback is ready,
+  highlight the word the coach is discussing and show the matching tip and
+  audio comparison on the same page.
+- On [mobile](docs/design/coastal-drive-mobile.png), stack feedback below
+  the recording and group **Record again** and **Next passage** in the bottom bar.
+- On [desktop](docs/design/coastal-drive-desktop.png), keep reading, recording
+  and both actions in the left card with feedback on the right.
 
-Use the illustrated lesson banner, cream background, white cards, navy text,
-orange accents and large serif passage text as visual guides. The highlighted
-word in the passage matches the word in coach feedback. The screenshots show
-the target design, including features that may still be under development.
+Use a cream background, navy text and orange accents. Use white cards for
+playback and feedback. The mockups include features still in development.
