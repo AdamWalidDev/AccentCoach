@@ -1,0 +1,24 @@
+# Frontend demo on Vercel
+
+Import the existing `AdamWalidDev/AccentCoach` GitHub repository into Vercel.
+
+- Production branch: `main`
+- Root directory: `apps/web`
+- Framework preset: Vite
+- Install command: `npm ci`
+- Build command: `npm run build`
+- Output directory: `dist`
+- Node.js version: 24.x
+
+No environment variables or API credentials are required for the frontend demo.
+Recording, playback and waveforms run in the browser. Production builds hide the
+upload button and identify the app as an early preview. Local development keeps
+uploads available through the existing Vite proxy.
+
+Before enabling production uploads, host the ASP.NET Core API and route
+`/antiforgery-token` and `/recordings` to it. Verify antiforgery cookies and upload
+requests on the deployed site. Then set `VITE_ENABLE_UPLOAD=true` in Vercel and
+redeploy. The Vite `server.proxy` setting only applies to local development.
+
+After deploying, check passage navigation, microphone permission handling,
+recording, playback and the mobile layout at the public HTTPS address.
