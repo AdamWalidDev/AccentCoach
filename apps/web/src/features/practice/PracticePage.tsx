@@ -2,14 +2,29 @@ import { useState } from "react"
 import { passages } from "./passage"
 import PassageRecorder, { type RecorderStatus } from "./PassageRecorder"
 
-export default function PracticePage() {
+type PracticePageProps = {
+	initialPassageId: number
+	onBack: () => void
+}
+
+export default function PracticePage({ initialPassageId, onBack }: PracticePageProps) {
 	const [status, setStatus] = useState<RecorderStatus>("idle")
-	const [passageIndex, setPassageIndex] = useState(0)
+	const [passageIndex, setPassageIndex] = useState(() =>
+		Math.max(0, passages.findIndex(passage => passage.id === initialPassageId))
+	)
 	const passage = passages[passageIndex]
 	const wordCount = passage.text.match(/\S+/g)?.length ?? 0
 
 	return (
 		<main className="main-content">
+			<button
+				type="button"
+				className="back-to-lessons"
+				onClick={onBack}
+				disabled={status !== "idle"}
+			>
+				<span aria-hidden="true">←</span> Back to lessons
+			</button>
 			<header
 				className="lesson-banner"
 				aria-live="polite"
