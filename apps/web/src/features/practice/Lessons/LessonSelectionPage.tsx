@@ -13,6 +13,9 @@ export default function LessonSelectionPage({ onStartPractice }: LessonSelection
   const filteredPassages = passages.filter(
     (passage) => selectedDifficulty === null || passage.difficulty === selectedDifficulty
   );
+  const featuredPassage = filteredPassages[0];
+  const remainingPassages = filteredPassages.slice(1);
+  const featuredWordCount = featuredPassage?.text.match(/\S+/g)?.length ?? 0;
 
   return (
     <div className="lesson-selection-page">
@@ -95,33 +98,80 @@ export default function LessonSelectionPage({ onStartPractice }: LessonSelection
         </div>
         {selectedFormat === "passages" && (
           <section className="passages">
-            <h2>Passages</h2>
-            {filteredPassages.map((passage) => {
-              const wordCount = passage.text.match(/\S+/g)?.length ?? 0;
-
-              return (
-                <article key={passage.id} className="lesson-card">
+            {featuredPassage && (
+              <>
+                <h2>Featured lesson</h2>
+                <article className="lesson-card">
                   <img
                     className="lesson-card-image"
-                    src={`/images/${passage.image}`}
+                    src={`/images/${featuredPassage.image}`}
                     alt=""
                   />
-                  <h3>{passage.title}</h3>
+                  <h3>{featuredPassage.title}</h3>
                   <p>
-                    {passage.difficulty} <span aria-hidden="true">·</span> {wordCount} {wordCount === 1 ? "word" : "words"}
+                    {featuredPassage.difficulty} <span aria-hidden="true">·</span> {featuredWordCount} {featuredWordCount === 1 ? "word" : "words"}
                   </p>
-                  <p className="lesson-preview">{passage.text}</p>
+                  <p className="lesson-preview">{featuredPassage.text}</p>
                   <button
                     type="button"
                     className="practise-passage"
-                    aria-label={`Practise passage: ${passage.title}`}
-                    onClick={() => onStartPractice(passage.id)}
+                    aria-label={`Practise passage: ${featuredPassage.title}`}
+                    onClick={() => onStartPractice(featuredPassage.id)}
                   >
                     Practise passage
                   </button>
                 </article>
-              );
-            })}
+              </>
+            )}
+            {remainingPassages.length > 0 && (
+              <section className="more-lessons" aria-labelledby="more-lessons-title">
+                <h2 id="more-lessons-title">More lessons</h2>
+                <ul className="more-lessons-list">
+                  {remainingPassages.map((passage) => {
+                    const wordCount = passage.text.match(/\S+/g)?.length ?? 0;
+
+                    return (
+                      <li key={passage.id}>
+                        <button
+                          type="button"
+                          className="lesson-row"
+                          aria-label={`Practise passage: ${passage.title}`}
+                          onClick={() => onStartPractice(passage.id)}
+                        >
+                          <img
+                            className="lesson-row-thumbnail"
+                            src={`/images/${passage.image}`}
+                            alt=""
+                            width="80"
+                            height="64"
+                          />
+                          <span className="lesson-row-copy">
+                            <span className="lesson-row-title">{passage.title}</span>
+                            <span className="lesson-row-meta">
+                              {passage.difficulty} <span aria-hidden="true">·</span> {wordCount} {wordCount === 1 ? "word" : "words"}
+                            </span>
+                          </span>
+                          <svg
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path d="m9 5 7 7-7 7" />
+                          </svg>
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </section>
+            )}
           </section>
         )}
         {selectedFormat === "videos" && (

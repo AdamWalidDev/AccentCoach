@@ -89,8 +89,66 @@
   gap: 16px;
 }
 
-.lesson-selection .passages > h2 {
+.lesson-selection .passages > h2,
+.lesson-selection .more-lessons > h2 {
+  margin: 0;
   color: inherit;
+  font-weight: 700;
+}
+
+.lesson-selection .more-lessons,
+.lesson-selection .more-lessons-list {
+  display: grid;
+  gap: 12px;
+}
+
+.lesson-selection .more-lessons-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lesson-selection .lesson-row {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr) 16px;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 88px;
+  padding: 8px;
+  box-sizing: border-box;
+  border: 1px solid #d2c7ba;
+  border-radius: 14px;
+  background: white;
+  color: #09152b;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.lesson-selection .lesson-row-thumbnail {
+  display: block;
+  width: 80px;
+  height: 64px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.lesson-selection .lesson-row-copy {
+  min-width: 0;
+}
+
+.lesson-selection .lesson-row-title {
+  display: block;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.lesson-selection .lesson-row-meta {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.875rem;
+  line-height: 1.4;
 }
 
 .lesson-selection .difficulty-filters {
