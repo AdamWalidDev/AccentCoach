@@ -202,6 +202,10 @@
 }
 
 .lesson-selection > button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   min-height: 48px;
   padding: 12px 8px;
   border: 1px solid #d2c7ba;
@@ -209,9 +213,15 @@
   background: transparent;
   color: inherit;
   font: inherit;
+  font-size: clamp(0.875rem, 4vw, 1rem);
   font-weight: 600;
   line-height: 1.25;
+  white-space: nowrap;
   cursor: pointer;
+}
+
+.lesson-selection .lesson-format-icon {
+  flex-shrink: 0;
 }
 
 .lesson-selection > button:first-of-type {
