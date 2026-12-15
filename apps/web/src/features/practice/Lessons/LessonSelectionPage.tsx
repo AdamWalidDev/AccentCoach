@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import "./LessonSelectionPage.css";
 import { passages } from "../passage";
 
@@ -7,6 +7,7 @@ type LessonSelectionPageProps = {
 };
 
 export default function LessonSelectionPage({ onStartPractice }: LessonSelectionPageProps) {
+  const passagesTabRef = useRef<HTMLButtonElement>(null);
   const [selectedFormat, setSelectedFormat] = useState<"passages" | "videos">("passages");
   const [selectedDifficulty, setSelectedDifficulty] = useState<"Beginner" | "Intermediate" | "Advanced" | null>(null);
   const filteredPassages = passages.filter(
@@ -14,78 +15,132 @@ export default function LessonSelectionPage({ onStartPractice }: LessonSelection
   );
 
   return (
-    <main className="lesson-selection">
-      <h1>Lesson Selection</h1>
-      <p>Welcome to the Lesson Selection page!</p>
-      <button
-        type="button"
-        aria-pressed={selectedFormat === "passages"}
-        onClick={() => setSelectedFormat("passages")}
-      >
-        Passages
-      </button>
-      <button
-        type="button"
-        aria-pressed={selectedFormat === "videos"}
-        onClick={() => setSelectedFormat("videos")}
-      >
-        Video scenes
-      </button>
-      <div className="difficulty-filters" role="group" aria-label="Filter by difficulty">
+    <div className="lesson-selection-page">
+      <header className="lesson-selection-header">
+        <div className="lesson-brand">
+          <svg
+            className="lesson-brand-mark"
+            width="32"
+            height="32"
+            viewBox="0 0 36 36"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="4"
+            strokeLinecap="round"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path d="M4 15v6M11 9v18M18 3v30M25 9v18M32 15v6" />
+          </svg>
+          <span>AccentCoach</span>
+        </div>
+        <img
+          className="lesson-accent-indicator"
+          src="/images/us-flag.svg"
+          alt="American English"
+          width="30"
+          height="20"
+        />
+      </header>
+      <main className="lesson-selection">
+        <header className="lesson-intro">
+          <p className="lesson-eyebrow">YOUR DAILY PRACTICE</p>
+          <h1>Choose your lesson</h1>
+          <p>A little practice, every day.</p>
+        </header>
         <button
+          ref={passagesTabRef}
           type="button"
-          aria-pressed={selectedDifficulty === null}
-          onClick={() => setSelectedDifficulty(null)}
+          aria-pressed={selectedFormat === "passages"}
+          onClick={() => setSelectedFormat("passages")}
         >
-          All levels
+          Passages
         </button>
         <button
           type="button"
-          aria-pressed={selectedDifficulty === "Beginner"}
-          onClick={() => setSelectedDifficulty("Beginner")}
+          aria-pressed={selectedFormat === "videos"}
+          onClick={() => setSelectedFormat("videos")}
         >
-          Beginner
+          Video scenes
         </button>
-        <button
-          type="button"
-          aria-pressed={selectedDifficulty === "Intermediate"}
-          onClick={() => setSelectedDifficulty("Intermediate")}
-        >
-          Intermediate
-        </button>
-        <button
-          type="button"
-          aria-pressed={selectedDifficulty === "Advanced"}
-          onClick={() => setSelectedDifficulty("Advanced")}
-        >
-          Advanced
-        </button>
-      </div>
-      {selectedFormat === "passages" && (
-        <section className="passages">
-          <h2>Passages</h2>
-          {filteredPassages.map((passage) => (
-            <article key={passage.id} className="lesson-card">
-              <img
-                className="lesson-card-image"
-                src={`/images/${passage.image}`}
-                alt=""
-              />
-              <h3>{passage.title}</h3>
-              <p>Difficulty: {passage.difficulty}</p>
-              <p>{passage.text}</p>
-              <button
-                type="button"
-                className="practise-passage"
-                aria-label={`Practise passage: ${passage.title}`}
-                onClick={() => onStartPractice(passage.id)}
-              >
-                Practise passage
-              </button>
-            </article>
-          ))}
-        </section>
-      )}
-    </main>
+        <div className="difficulty-filters" role="group" aria-label="Filter by difficulty">
+          <button
+            type="button"
+            aria-pressed={selectedDifficulty === null}
+            onClick={() => setSelectedDifficulty(null)}
+          >
+            All levels
+          </button>
+          <button
+            type="button"
+            aria-pressed={selectedDifficulty === "Beginner"}
+            onClick={() => setSelectedDifficulty("Beginner")}
+          >
+            Beginner
+          </button>
+          <button
+            type="button"
+            aria-pressed={selectedDifficulty === "Intermediate"}
+            onClick={() => setSelectedDifficulty("Intermediate")}
+          >
+            Intermediate
+          </button>
+          <button
+            type="button"
+            aria-pressed={selectedDifficulty === "Advanced"}
+            onClick={() => setSelectedDifficulty("Advanced")}
+          >
+            Advanced
+          </button>
+        </div>
+        {selectedFormat === "passages" && (
+          <section className="passages">
+            <h2>Passages</h2>
+            {filteredPassages.map((passage) => {
+              const wordCount = passage.text.match(/\S+/g)?.length ?? 0;
+
+              return (
+                <article key={passage.id} className="lesson-card">
+                  <img
+                    className="lesson-card-image"
+                    src={`/images/${passage.image}`}
+                    alt=""
+                  />
+                  <h3>{passage.title}</h3>
+                  <p>
+                    {passage.difficulty} <span aria-hidden="true">·</span> {wordCount} {wordCount === 1 ? "word" : "words"}
+                  </p>
+                  <p className="lesson-preview">{passage.text}</p>
+                  <button
+                    type="button"
+                    className="practise-passage"
+                    aria-label={`Practise passage: ${passage.title}`}
+                    onClick={() => onStartPractice(passage.id)}
+                  >
+                    Practise passage
+                  </button>
+                </article>
+              );
+            })}
+          </section>
+        )}
+        {selectedFormat === "videos" && (
+          <section className="video-empty-state" aria-labelledby="video-empty-title">
+            <h2 id="video-empty-title">No video lessons yet</h2>
+            <p>Practise with a passage in the meantime.</p>
+            <button
+              type="button"
+              className="browse-passages"
+              onClick={() => {
+                setSelectedFormat("passages");
+                passagesTabRef.current?.focus();
+              }}
+            >
+              Browse passages
+            </button>
+          </section>
+        )}
+      </main>
+    </div>
   );
 }

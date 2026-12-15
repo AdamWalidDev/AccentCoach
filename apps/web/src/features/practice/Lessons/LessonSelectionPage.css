@@ -1,9 +1,51 @@
+.lesson-selection-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  background: #fff8ee;
+  color: #09152b;
+  color-scheme: light;
+}
+
+.lesson-selection-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  border-bottom: 1px solid #ebe2d9;
+  background: white;
+  color: #09152b;
+}
+
+.lesson-selection-header .lesson-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.375rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+
+.lesson-selection-header .lesson-brand-mark {
+  flex-shrink: 0;
+  color: #ff5100;
+}
+
+.lesson-selection-header .lesson-accent-indicator {
+  display: block;
+  flex-shrink: 0;
+  border-radius: 2px;
+}
+
 .lesson-selection {
+  flex: 1;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-content: start;
   row-gap: 16px;
-  min-height: 100svh;
   padding: 20px;
   box-sizing: border-box;
   background: #fff8ee;
@@ -12,8 +54,14 @@
   text-align: left;
 }
 
-.lesson-selection > h1 {
+.lesson-selection .lesson-intro {
   grid-column: 1 / -1;
+  display: grid;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.lesson-selection .lesson-intro > h1 {
   margin: 0;
   color: inherit;
   font-family: Georgia, "Times New Roman", serif;
@@ -23,16 +71,26 @@
   letter-spacing: -0.03em;
 }
 
-.lesson-selection > p {
-  grid-column: 1 / -1;
-  margin: 0 0 8px;
+.lesson-selection .lesson-intro > p {
+  margin: 0;
   line-height: 1.5;
+}
+
+.lesson-selection .lesson-eyebrow {
+  color: #c73b06;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
 }
 
 .lesson-selection > .passages {
   grid-column: 1 / -1;
   display: grid;
   gap: 16px;
+}
+
+.lesson-selection .passages > h2 {
+  color: inherit;
 }
 
 .lesson-selection .difficulty-filters {
@@ -76,6 +134,15 @@
   border-radius: 12px;
 }
 
+.lesson-selection .lesson-preview {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  line-height: 1.5;
+}
+
 .lesson-selection > button {
   min-height: 48px;
   padding: 12px 8px;
@@ -99,7 +166,28 @@
   color: #09152b;
 }
 
-.lesson-selection .practise-passage {
+.lesson-selection .video-empty-state {
+  grid-column: 1 / -1;
+  padding: 24px;
+  border: 1px solid #ebe2d9;
+  border-radius: 16px;
+  background: white;
+  text-align: center;
+}
+
+.lesson-selection .video-empty-state > h2 {
+  margin: 0 0 8px;
+  color: inherit;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.lesson-selection .video-empty-state > p {
+  line-height: 1.5;
+}
+
+.lesson-selection .practise-passage,
+.lesson-selection .browse-passages {
   width: 100%;
   min-height: 48px;
   margin-top: 16px;
