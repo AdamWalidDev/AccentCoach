@@ -1,15 +1,20 @@
 import { useRef, useState } from "react";
 import "./LessonSelectionPage.css";
-import { passages } from "../passage";
+import { passages, type Passage } from "../passage";
 
 type LessonSelectionPageProps = {
+  selectedDifficulty: Passage["difficulty"] | null;
+  onDifficultyChange: (difficulty: Passage["difficulty"] | null) => void;
   onStartPractice: (passageId: number) => void;
 };
 
-export default function LessonSelectionPage({ onStartPractice }: LessonSelectionPageProps) {
+export default function LessonSelectionPage({
+  selectedDifficulty,
+  onDifficultyChange,
+  onStartPractice,
+}: LessonSelectionPageProps) {
   const passagesTabRef = useRef<HTMLButtonElement>(null);
   const [selectedFormat, setSelectedFormat] = useState<"passages" | "videos">("passages");
-  const [selectedDifficulty, setSelectedDifficulty] = useState<"Beginner" | "Intermediate" | "Advanced" | null>(null);
   const filteredPassages = passages.filter(
     (passage) => selectedDifficulty === null || passage.difficulty === selectedDifficulty
   );
@@ -57,41 +62,71 @@ export default function LessonSelectionPage({ onStartPractice }: LessonSelection
           aria-pressed={selectedFormat === "passages"}
           onClick={() => setSelectedFormat("passages")}
         >
-          Passages
+          <svg
+            className="lesson-format-icon"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path d="M12 7v14M12 7C9 4.5 5.5 4 2 5v15c3.5-1 7-.5 10 1M12 7c3-2.5 6.5-3 10-2v15c-3.5-1-7-.5-10 1" />
+          </svg>
+          <span>Passages</span>
         </button>
         <button
           type="button"
           aria-pressed={selectedFormat === "videos"}
           onClick={() => setSelectedFormat("videos")}
         >
-          Video scenes
+          <svg
+            className="lesson-format-icon"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinejoin="round"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <rect x="2" y="4" width="20" height="16" rx="4" />
+            <path d="m10 8 6 4-6 4Z" fill="currentColor" stroke="none" />
+          </svg>
+          <span>Video scenes</span>
         </button>
         <div className="difficulty-filters" role="group" aria-label="Filter by difficulty">
           <button
             type="button"
             aria-pressed={selectedDifficulty === null}
-            onClick={() => setSelectedDifficulty(null)}
+            onClick={() => onDifficultyChange(null)}
           >
             All levels
           </button>
           <button
             type="button"
             aria-pressed={selectedDifficulty === "Beginner"}
-            onClick={() => setSelectedDifficulty("Beginner")}
+            onClick={() => onDifficultyChange("Beginner")}
           >
             Beginner
           </button>
           <button
             type="button"
             aria-pressed={selectedDifficulty === "Intermediate"}
-            onClick={() => setSelectedDifficulty("Intermediate")}
+            onClick={() => onDifficultyChange("Intermediate")}
           >
             Intermediate
           </button>
           <button
             type="button"
             aria-pressed={selectedDifficulty === "Advanced"}
-            onClick={() => setSelectedDifficulty("Advanced")}
+            onClick={() => onDifficultyChange("Advanced")}
           >
             Advanced
           </button>

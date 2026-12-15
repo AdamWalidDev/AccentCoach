@@ -2,9 +2,11 @@ import { useState } from 'react'
 import './App.css'
 import LessonSelectionPage from './features/practice/Lessons/LessonSelectionPage'
 import PracticePage from './features/practice/PracticePage'
+import type { Passage } from './features/practice/passage'
 
 export default function App() {
 	const [selectedPassageId, setSelectedPassageId] = useState<number | null>(null)
+	const [selectedDifficulty, setSelectedDifficulty] = useState<Passage['difficulty'] | null>(null)
 
 	return selectedPassageId !== null
 		? (
@@ -14,5 +16,11 @@ export default function App() {
 				onBack={() => setSelectedPassageId(null)}
 			/>
 		)
-		: <LessonSelectionPage onStartPractice={setSelectedPassageId} />
+		: (
+			<LessonSelectionPage
+				selectedDifficulty={selectedDifficulty}
+				onDifficultyChange={setSelectedDifficulty}
+				onStartPractice={setSelectedPassageId}
+			/>
+		)
 }
