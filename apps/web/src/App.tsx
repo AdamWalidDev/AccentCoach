@@ -1,8 +1,8 @@
 
 import './App.css'
-import PracticePage from './features/practice/PracticePage'
+import LessonSelectionPage from './features/practice/Lessons/LessonSelectionPage'
 
 
 export default function App() {
-	return <PracticePage />
+	return <LessonSelectionPage />
 }

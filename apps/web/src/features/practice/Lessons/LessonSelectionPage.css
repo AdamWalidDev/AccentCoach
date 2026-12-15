@@ -1,0 +1,77 @@
+.lesson-selection {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  row-gap: 16px;
+  min-height: 100svh;
+  padding: 20px;
+  box-sizing: border-box;
+  background: #fff8ee;
+  color: #09152b;
+  color-scheme: light;
+  text-align: left;
+}
+
+.lesson-selection > h1 {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: inherit;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.75rem, 8vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.lesson-selection > p {
+  grid-column: 1 / -1;
+  margin: 0 0 8px;
+  line-height: 1.5;
+}
+
+.lesson-selection > .passages {
+  grid-column: 1 / -1;
+}
+
+.lesson-selection .lesson-card {
+  background: #fff0df;
+  padding: 16px;
+  border-radius: 16px;
+}
+
+.lesson-selection .lesson-card-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.lesson-selection > button {
+  min-height: 48px;
+  padding: 12px 8px;
+  border: 1px solid #d2c7ba;
+  border-radius: 0 12px 12px 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.25;
+  cursor: pointer;
+}
+
+.lesson-selection > button:first-of-type {
+  border-radius: 12px 0 0 12px;
+}
+
+.lesson-selection > button[aria-pressed="true"] {
+  border-color: #ff5100;
+  background: #ff5100;
+  color: #09152b;
+}
+
+.lesson-selection > button:focus-visible {
+  outline: 3px solid #09152b;
+  outline-offset: 3px;
+}
