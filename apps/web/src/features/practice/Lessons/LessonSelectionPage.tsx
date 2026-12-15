@@ -2,8 +2,16 @@ import { useState } from "react";
 import "./LessonSelectionPage.css";
 import { passages } from "../passage";
 
-export default function LessonSelectionPage() {
+type LessonSelectionPageProps = {
+  onStartPractice: (passageId: number) => void;
+};
+
+export default function LessonSelectionPage({ onStartPractice }: LessonSelectionPageProps) {
   const [selectedFormat, setSelectedFormat] = useState<"passages" | "videos">("passages");
+  const [selectedDifficulty, setSelectedDifficulty] = useState<"Beginner" | "Intermediate" | "Advanced" | null>(null);
+  const filteredPassages = passages.filter(
+    (passage) => selectedDifficulty === null || passage.difficulty === selectedDifficulty
+  );
 
   return (
     <main className="lesson-selection">
@@ -23,19 +31,59 @@ export default function LessonSelectionPage() {
       >
         Video scenes
       </button>
+      <div className="difficulty-filters" role="group" aria-label="Filter by difficulty">
+        <button
+          type="button"
+          aria-pressed={selectedDifficulty === null}
+          onClick={() => setSelectedDifficulty(null)}
+        >
+          All levels
+        </button>
+        <button
+          type="button"
+          aria-pressed={selectedDifficulty === "Beginner"}
+          onClick={() => setSelectedDifficulty("Beginner")}
+        >
+          Beginner
+        </button>
+        <button
+          type="button"
+          aria-pressed={selectedDifficulty === "Intermediate"}
+          onClick={() => setSelectedDifficulty("Intermediate")}
+        >
+          Intermediate
+        </button>
+        <button
+          type="button"
+          aria-pressed={selectedDifficulty === "Advanced"}
+          onClick={() => setSelectedDifficulty("Advanced")}
+        >
+          Advanced
+        </button>
+      </div>
       {selectedFormat === "passages" && (
         <section className="passages">
           <h2>Passages</h2>
-          <article className="lesson-card">
-            <img
-              className="lesson-card-image"
-              src={`/images/${passages[0].image}`}
-              alt=""
-            />
-            <h3>{passages[0].title}</h3>
-            <p>Difficulty: {passages[0].difficulty}</p>
-            <p>{passages[0].text}</p>
-          </article>
+          {filteredPassages.map((passage) => (
+            <article key={passage.id} className="lesson-card">
+              <img
+                className="lesson-card-image"
+                src={`/images/${passage.image}`}
+                alt=""
+              />
+              <h3>{passage.title}</h3>
+              <p>Difficulty: {passage.difficulty}</p>
+              <p>{passage.text}</p>
+              <button
+                type="button"
+                className="practise-passage"
+                aria-label={`Practise passage: ${passage.title}`}
+                onClick={() => onStartPractice(passage.id)}
+              >
+                Practise passage
+              </button>
+            </article>
+          ))}
         </section>
       )}
     </main>

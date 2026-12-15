@@ -16,6 +16,19 @@
     border-radius: 7px;
 }
 
+.main-content .back-to-lessons {
+    align-self: flex-start;
+    margin: 0;
+    background-color: transparent;
+    color: #0b132b;
+    cursor: pointer;
+}
+
+.main-content .back-to-lessons:focus-visible {
+    outline: 3px solid #0b132b;
+    outline-offset: 3px;
+}
+
 .main-content .next-passage {
     background-color: transparent;
     color: #0b132b;

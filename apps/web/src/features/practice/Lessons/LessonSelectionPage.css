@@ -31,6 +31,34 @@
 
 .lesson-selection > .passages {
   grid-column: 1 / -1;
+  display: grid;
+  gap: 16px;
+}
+
+.lesson-selection .difficulty-filters {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lesson-selection .difficulty-filters > button {
+  flex: 1 1 120px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #d2c7ba;
+  border-radius: 999px;
+  background: transparent;
+  color: #09152b;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.lesson-selection .difficulty-filters > button[aria-pressed="true"] {
+  border-color: #09152b;
+  background: #09152b;
+  color: white;
 }
 
 .lesson-selection .lesson-card {
@@ -71,7 +99,21 @@
   color: #09152b;
 }
 
-.lesson-selection > button:focus-visible {
+.lesson-selection .practise-passage {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 16px;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 12px;
+  background: #ff5100;
+  color: #09152b;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.lesson-selection button:focus-visible {
   outline: 3px solid #09152b;
   outline-offset: 3px;
 }
