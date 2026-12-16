@@ -7,7 +7,7 @@ namespace AccentCoachApi.Endpoints;
 public static class RecordingsEndpoints
 {
 	public static void MapRecordingsEndpoints(this WebApplication app)
-	
+	{
 		app.MapPost("/recordings", (IFormFile? audio, [FromForm] string passage) =>
 		{
 			if (audio is null || audio.Length == 0)
