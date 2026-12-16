@@ -133,6 +133,7 @@ export default function PassageRecorder({ passage, status, onStatusChange, child
 
             const formData = new FormData()
             formData.append("audio", audioBlob, "recording")
+			formData.append("passage", passage)
 
             const response = await fetch("/recordings", {
                 method: "POST",

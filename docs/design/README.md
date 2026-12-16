@@ -27,41 +27,13 @@ feedback panel. Select a screenshot to see it at full size.
 | --- | --- |
 | [<img src="coastal-drive-mobile.png" width="240" alt="Stacked reading and feedback cards with recording and navigation actions in a bottom bar">](coastal-drive-mobile.png) | [<img src="coastal-drive-desktop.png" width="720" alt="Reading and recording on the left, with pronunciation feedback for the word three on the right">](coastal-drive-desktop.png) |
 
-## Video practice and lesson selection concepts
+## Lesson selection
 
-These three mockups are design suggestions for reference, including features
-still in development. **Passages** is the default lesson format; **Video scenes**
-is an optional alternative in the lesson selection screen. Both formats lead
-into the same recording and feedback flow.
+Place the difficulty filters below **Choose your lesson**. Feature the first
+matching passage on a peach card with an illustration, difficulty level, word
+count, short preview and an orange **Practise passage** button. Show any
+remaining matches under **More lessons**.
 
-Keep the cream background, navy text and orange accents across these screens.
-Select any mockup to view it at full size.
-
-### Mobile video practice
-
-The three phones show **Get ready**, **Speak along** and **Review your take**.
-Keep the lesson, illustrated banner, video and full serif passage visible as
-the learner moves between states. Leave the passage unmarked before recording;
-highlight the current word during playback, then the word being discussed when
-feedback is ready. Stack playback and feedback below the passage, with
-**Record again** and **Next passage** together in the bottom bar after a take.
-
-[![Mobile video practice: preview the scene, record while following timed words, then review playback and pronunciation feedback](video-practice-mobile-concept.png)](video-practice-mobile-concept.png)
-
-### Mobile lesson selection
-
-The left phone shows **Passages** selected; the right shows **Video scenes**.
-Use the same difficulty filters and lesson hierarchy in both tabs. Passage
-cards have illustrated previews; video cards have scene thumbnails, play
-buttons and durations. Keep navigation at the bottom on mobile.
-
-[![Mobile lesson selection with Passages and Video scenes tabs, difficulty filters, a recommended lesson and more lessons](lesson-selection-mobile-concept.png)](lesson-selection-mobile-concept.png)
-
-### Desktop lesson selection
-
-The upper screen shows **Passages** selected; the lower shows **Video scenes**.
-Use navigation across the top and a three-column lesson grid. Place the format
-tabs and difficulty filters on the same row, and distinguish the recommended
-lesson with a peach card and orange action button.
-
-[![Desktop lesson selection showing both tab states, top navigation, difficulty filters and a three-column lesson grid](lesson-selection-desktop-concept.png)](lesson-selection-desktop-concept.png)
+On mobile, stack the featured passage above the other lessons and keep
+navigation at the bottom. On desktop, use a three-column lesson grid with
+navigation across the top.
