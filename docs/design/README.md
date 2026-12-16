@@ -29,6 +29,9 @@ feedback panel. Select a screenshot to see it at full size.
 
 ## Lesson selection
 
+Show a single list of passages. Keep the cream background, navy text and
+orange accents across these screens.
+
 Place the difficulty filters below **Choose your lesson**. Feature the first
 matching passage on a peach card with an illustration, difficulty level, word
 count, short preview and an orange **Practise passage** button. Show any
