@@ -27,25 +27,16 @@ feedback panel. Select a screenshot to see it at full size.
 | --- | --- |
 | [<img src="coastal-drive-mobile.png" width="240" alt="Stacked reading and feedback cards with recording and navigation actions in a bottom bar">](coastal-drive-mobile.png) | [<img src="coastal-drive-desktop.png" width="720" alt="Reading and recording on the left, with pronunciation feedback for the word three on the right">](coastal-drive-desktop.png) |
 
-## Lesson selection for the MVP
+## Lesson selection
 
-Show a single list of passages with difficulty filters. Omit the format
-tabs. The mockups below include older concepts. Use only the passage
-layouts as references for the MVP.
+Show a single list of passages. Keep the cream background, navy text and
+orange accents across these screens.
 
-Keep the cream background, navy text and orange accents across these screens.
+Place the difficulty filters below **Choose your lesson**. Feature the first
+matching passage on a peach card with an illustration, difficulty level, word
+count, short preview and an orange **Practise passage** button. Show any
+remaining matches under **More lessons**.
 
-### Mobile lesson selection
-
-Follow the left phone for illustrated passage cards, the recommended lesson
-and bottom navigation.
-
-[![Mobile lesson selection with the passage layout on the left](lesson-selection-mobile-concept.png)](lesson-selection-mobile-concept.png)
-
-### Desktop lesson selection
-
-Follow the upper screen for top navigation and a three-column lesson grid.
-Place the difficulty filters above the grid. Distinguish the recommended
-lesson with a peach card and orange action button.
-
-[![Desktop lesson selection with the passage layout at the top](lesson-selection-desktop-concept.png)](lesson-selection-desktop-concept.png)
+On mobile, stack the featured passage above the other lessons and keep
+navigation at the bottom. On desktop, use a three-column lesson grid with
+navigation across the top.
