@@ -1,26 +1,11 @@
 import { useEffect, useState } from "react"
+import { findFocusIndex, splitPassage } from "./focusWord"
 import { passages } from "./passage"
 import PassageRecorder, { type RecorderStatus, type WordScore } from "./PassageRecorder"
 
 type PracticePageProps = {
 	initialPassageId: number
 	onBack: () => void
-}
-
-const separators = /([\s.,!?;:]+)/g
-
-function findFocusIndex(parts: string[], scores: WordScore[], focusWord?: WordScore) {
-	if (!focusWord) return -1
-
-	const normalize = (word: string) => word.toLowerCase().replace(separators, "")
-	const target = normalize(focusWord.word)
-	if (!target) return -1
-
-	// Match the second "the" in the scores to the second "the" in the passage.
-	const matches = scores.filter(score => normalize(score.word) === target)
-	const occurrence = matches.indexOf(focusWord)
-	const positions = parts.flatMap((part, i) => part.toLowerCase() === target ? [i] : [])
-	return positions[occurrence] ?? -1
 }
 
 export default function PracticePage({ initialPassageId, onBack }: PracticePageProps) {
@@ -31,7 +16,7 @@ export default function PracticePage({ initialPassageId, onBack }: PracticePageP
 	)
 	const passage = passages[passageIndex]
 	const wordCount = passage.text.match(/\S+/g)?.length ?? 0
-	const parts = passage.text.split(separators)
+	const parts = splitPassage(passage.text)
 	const focusWord = wordScores.toSorted((a, b) => a.accuracy - b.accuracy)[0]
 	const focusIndex = findFocusIndex(parts, wordScores, focusWord)
 
