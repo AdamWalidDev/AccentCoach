@@ -85,6 +85,14 @@ export default function PracticePage({ initialPassageId, onBack }: PracticePageP
 					</button>
 				</PassageRecorder>
 			</section>
+
+			{focusWord && focusIndex !== -1 && (
+				<section className="focus-word-card" aria-labelledby="feedback-title">
+					<h2 id="feedback-title">Coach feedback</h2>
+					<p className="feedback-word">{parts[focusIndex]}</p>
+					<p className="focus-word-accuracy">{Math.round(focusWord.accuracy)}% accuracy</p>
+				</section>
+			)}
 		</main>
 	)
 }
