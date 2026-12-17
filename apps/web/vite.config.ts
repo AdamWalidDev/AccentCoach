@@ -8,6 +8,7 @@ export default defineConfig({
     proxy: {
       '/antiforgery-token': 'http://localhost:5071',
       '/recordings': 'http://localhost:5071',
+      '/feedback': 'http://localhost:5071',
     },
   },
 })

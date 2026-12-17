@@ -18,14 +18,16 @@ export default function PracticePage({ initialPassageId, onBack }: PracticePageP
 	const wordCount = passage.text.match(/\S+/g)?.length ?? 0
 	const parts = splitPassage(passage.text)
 	const focusWord = wordScores.toSorted((a, b) => a.accuracy - b.accuracy)[0]
+	const weakestPhoneme = focusWord?.phonemes?.toSorted((a, b) => a.accuracy - b.accuracy)[0]
 	const focusIndex = findFocusIndex(parts, wordScores, focusWord)
 
 	useEffect(() => {
 		if (import.meta.env.DEV && wordScores.length > 0) {
 			console.table(wordScores)
 			console.log("Focus word", focusWord)
+			console.log("Weakest phoneme", weakestPhoneme)
 		}
-	}, [wordScores, focusWord])
+	}, [wordScores, focusWord, weakestPhoneme])
 
 	function handleNextPassage() {
 		setWordScores([])
@@ -85,6 +87,14 @@ export default function PracticePage({ initialPassageId, onBack }: PracticePageP
 					</button>
 				</PassageRecorder>
 			</section>
+
+			{focusWord && focusIndex !== -1 && (
+				<section className="focus-word-card" aria-labelledby="feedback-title">
+					<h2 id="feedback-title">Coach feedback</h2>
+					<p className="feedback-word">{parts[focusIndex]}</p>
+					<p className="focus-word-accuracy">{Math.round(focusWord.accuracy)}% accuracy</p>
+				</section>
+			)}
 		</main>
 	)
 }

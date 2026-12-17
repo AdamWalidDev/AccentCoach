@@ -79,3 +79,30 @@ test("POST /recordings saves the original, PCM WAV and passage without Azure", {
     assert.equal(wav.readUInt16LE(34), 16)
     assert.ok(wav.length >= 0.3 * 16000 * 2)
 })
+
+test("POST /feedback identifies the weakest sound in a scored word", { timeout: 30000 }, async t => {
+    const url = await startApi(t, mkdtempSync(join(api, "obj/feedback-test-")))
+    const post = focusWord => fetch(url + "/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ focusWord }),
+    })
+    const focusWord = {
+        word: "three", accuracy: 64, errorType: "Mispronunciation",
+        phonemes: [{ phoneme: "θ", accuracy: 42 }, { phoneme: "ɹ", accuracy: 88 }, { phoneme: "i", accuracy: 35 }],
+    }
+
+    const result = await post(focusWord)
+    assert.equal(result.status, 200)
+    assert.deepEqual(await result.json(), { word: "three", accuracy: 64, weakestPhoneme: focusWord.phonemes[2] })
+    const noSounds = await post({ ...focusWord, phonemes: [] })
+    assert.equal((await noSounds.json()).weakestPhoneme, null)
+    const zero = { phoneme: "θ", accuracy: 0 }
+    const zeroScore = await post({ ...focusWord, phonemes: [zero] })
+    assert.deepEqual((await zeroScore.json()).weakestPhoneme, zero)
+    assert.equal((await post(null)).status, 400)
+    assert.equal((await post({ ...focusWord, word: " " })).status, 400)
+    assert.equal((await post({ ...focusWord, accuracy: 6400 })).status, 400)
+    assert.equal((await post({ ...focusWord, phonemes: [{ phoneme: "θ" }] })).status, 400)
+    assert.equal((await post({ ...focusWord, accuracy: undefined })).status, 400)
+})
