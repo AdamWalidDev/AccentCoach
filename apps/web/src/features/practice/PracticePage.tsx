@@ -1,6 +1,6 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { passages } from "./passage"
-import PassageRecorder, { type RecorderStatus } from "./PassageRecorder"
+import PassageRecorder, { type RecorderStatus, type WordScore } from "./PassageRecorder"
 
 type PracticePageProps = {
 	initialPassageId: number
@@ -9,11 +9,23 @@ type PracticePageProps = {
 
 export default function PracticePage({ initialPassageId, onBack }: PracticePageProps) {
 	const [status, setStatus] = useState<RecorderStatus>("idle")
+	const [wordScores, setWordScores] = useState<WordScore[]>([])
 	const [passageIndex, setPassageIndex] = useState(() =>
 		Math.max(0, passages.findIndex(passage => passage.id === initialPassageId))
 	)
 	const passage = passages[passageIndex]
 	const wordCount = passage.text.match(/\S+/g)?.length ?? 0
+
+	useEffect(() => {
+		if (import.meta.env.DEV && wordScores.length > 0) {
+			console.table(wordScores)
+		}
+	}, [wordScores])
+
+	function handleNextPassage() {
+		setWordScores([])
+		setPassageIndex(i => (i + 1) % passages.length)
+	}
 
 	return (
 		<main className="main-content">
@@ -51,11 +63,12 @@ export default function PracticePage({ initialPassageId, onBack }: PracticePageP
 					passage={passage.text}
 					status={status}
 					onStatusChange={setStatus}
+					onWordScores={setWordScores}
 				>
 					<button
 						className="next-passage"
 						disabled={status !== "idle"}
-						onClick={() => setPassageIndex(i => (i + 1) % passages.length)}
+						onClick={handleNextPassage}
 					>
 						Next passage <span aria-hidden="true">→</span>
 					</button>

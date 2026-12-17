@@ -6,11 +6,18 @@ import Waveform from "./Waveform"
 const uploadsEnabled = import.meta.env.DEV || import.meta.env.VITE_ENABLE_UPLOAD === "true"
 
 export type RecorderStatus = "idle" | "starting" | "recording" | "uploading"
+export type WordScore = {
+    word: string
+    accuracy: number
+    errorType: string
+}
+
 type Recording = { audio: Blob; passage: string }
 type PassageRecorderProps = {
     passage: string
     status: RecorderStatus
     onStatusChange: (status: RecorderStatus) => void
+    onWordScores: (scores: WordScore[]) => void
     children?: ReactNode
 }
 
@@ -22,7 +29,7 @@ function formatTime(seconds: number): string {
     return `${minutes}:${remainingSeconds.toString().padStart(2, "0")}`
 }
 
-export default function PassageRecorder({ passage, status, onStatusChange, children }: PassageRecorderProps) {
+export default function PassageRecorder({ passage, status, onStatusChange, onWordScores, children }: PassageRecorderProps) {
     const recorderRef = useRef<MediaRecorder | null>(null)
     const audioRef = useRef<HTMLAudioElement>(null)
     const [audioUrl, setAudioUrl] = useState("")
@@ -72,6 +79,7 @@ export default function PassageRecorder({ passage, status, onStatusChange, child
             setMicrophoneStream(stream)
             setAudioUrl("")
             setRecording(null)
+            onWordScores([])
             onStatusChange("recording")
         } catch (error) {
             stream?.getTracks().forEach((track) => track.stop())
@@ -147,6 +155,7 @@ export default function PassageRecorder({ passage, status, onStatusChange, child
                 throw new Error(`Upload failed (HTTP ${response.status})`)
             }
             const result = await response.json()
+            onWordScores(result.assessment?.words ?? [])
             setMessage(result.message)
         } catch (error) {
             setMessage("Upload failed. Please try again.")
