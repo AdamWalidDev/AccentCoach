@@ -1,0 +1,30 @@
+﻿using AccentCoachApi.Services;
+
+namespace AccentCoachApi.Endpoints;
+
+public sealed record FeedbackRequest(WordScore FocusWord);
+
+public static class FeedbackEndpoints
+{
+	public static void MapFeedbackEndpoints(this WebApplication app)
+	{
+		app.MapPost("/feedback", (FeedbackRequest request) =>
+		{
+			var focusWord = request.FocusWord;
+			if (focusWord is null || string.IsNullOrWhiteSpace(focusWord.Word))
+			{
+				return Results.BadRequest("Please provide a focus word.");
+			}
+
+			var phonemes = focusWord.Phonemes ?? [];
+			if (focusWord.Accuracy is < 0 or > 100 || phonemes.Any(sound =>
+				sound is null || string.IsNullOrWhiteSpace(sound.Phoneme) || sound.Accuracy is < 0 or > 100))
+			{
+				return Results.BadRequest("Check the phonemes and provide accuracy scores from 0 to 100.");
+			}
+
+			var weakestPhoneme = phonemes.MinBy(sound => sound.Accuracy);
+			return Results.Ok(new { focusWord.Word, focusWord.Accuracy, weakestPhoneme });
+		});
+	}
+}

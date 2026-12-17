@@ -10,6 +10,7 @@ export type WordScore = {
     word: string
     accuracy: number
     errorType: string
+    phonemes: { phoneme: string; accuracy: number }[]
 }
 
 type Recording = { audio: Blob; passage: string }

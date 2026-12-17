@@ -1,10 +1,13 @@
+using System.Text.Json.Serialization;
 using Microsoft.CognitiveServices.Speech;
 using Microsoft.CognitiveServices.Speech.Audio;
 using Microsoft.CognitiveServices.Speech.PronunciationAssessment;
 
 namespace AccentCoachApi.Services;
 
-public sealed record WordScore(string Word, double Accuracy, string ErrorType);
+// A missing score in a feedback request must not be interpreted as zero.
+public sealed record PhonemeScore(string Phoneme, [property: JsonRequired] double Accuracy);
+public sealed record WordScore(string Word, [property: JsonRequired] double Accuracy, string ErrorType, PhonemeScore[] Phonemes);
 public sealed record SpeechAssessment(string Transcript, double PronunciationScore, WordScore[] Words);
 
 public sealed class SpeechRecognitionService(IConfiguration configuration)
@@ -27,7 +30,8 @@ public sealed class SpeechRecognitionService(IConfiguration configuration)
 		using var recognizer = new SpeechRecognizer(config, "en-US", audio);
 		// Continuous recognition keeps listening through pauses. It doesn't support miscue detection.
 		var assessment = new PronunciationAssessmentConfig(
-			passage, GradingSystem.HundredMark, Granularity.Word, enableMiscue: false);
+			passage, GradingSystem.HundredMark, Granularity.Phoneme, enableMiscue: false);
+		assessment.PhonemeAlphabet = "IPA";
 		assessment.ApplyTo(recognizer);
 
 		var segments = new List<SpeechAssessment>();
@@ -100,7 +104,14 @@ public sealed class SpeechRecognitionService(IConfiguration configuration)
 		}
 
 		var words = scores.Words
-			.Select(word => new WordScore(word.Word, word.AccuracyScore, word.ErrorType))
+			.Select(word => new WordScore(
+				word.Word,
+				word.AccuracyScore,
+				word.ErrorType,
+				word.Phonemes?
+					.Where(sound => double.IsFinite(sound.AccuracyScore))
+					.Select(sound => new PhonemeScore(sound.Phoneme, sound.AccuracyScore))
+					.ToArray() ?? []))
 			.ToArray();
 		if (!double.IsFinite(scores.PronunciationScore) || words.Any(word => !double.IsFinite(word.Accuracy)))
 		{

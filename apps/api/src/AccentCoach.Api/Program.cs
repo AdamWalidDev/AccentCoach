@@ -27,5 +27,6 @@ app.MapGet("/antiforgery-token", (IAntiforgery antiforgery, HttpContext context)
 });
 
 app.MapRecordingsEndpoints();
+app.MapFeedbackEndpoints();
 
 app.Run();
