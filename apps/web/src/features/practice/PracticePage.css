@@ -74,6 +74,13 @@
     padding-block: 16px;
 }
 
+.focus-word {
+    background-color: #ffe1c6;
+    border-radius: 0.15em;
+    text-decoration: underline 0.1em #f34708;
+    text-underline-offset: 0.14em;
+}
+
 .recorder-section {
     display: flex;
     flex-direction: column;
