@@ -7,6 +7,9 @@
 **/bin/
 **/obj/
 
+# Local recordings and their passage text
+/apps/api/src/AccentCoach.Api/Recordings/
+
 # Frontend
 **/node_modules/
 **/dist/
