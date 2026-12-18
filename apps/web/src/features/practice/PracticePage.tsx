@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { fetchFeedback, type CoachingTip } from "./feedback"
 import { findFocusIndex, splitPassage } from "./focusWord"
 import { passages } from "./passage"
@@ -13,6 +13,7 @@ type FeedbackResult = { status: "ready"; tip: CoachingTip | null } | { status: "
 
 export default function PracticePage({ initialPassageId, onBack }: PracticePageProps) {
 	const [status, setStatus] = useState<RecorderStatus>("idle")
+	const discardDialog = useRef<HTMLDialogElement>(null)
 	const [wordScores, setWordScores] = useState<WordScore[]>([])
 	const [feedback, setFeedback] = useState<FeedbackResult | null>(null)
 	const [passageIndex, setPassageIndex] = useState(() =>
@@ -52,7 +53,10 @@ export default function PracticePage({ initialPassageId, onBack }: PracticePageP
 	}
 
 	function handleBackToLessons() {
-		if (status === "recording" && !window.confirm("Discard this recording and return to lessons?")) return
+		if (status === "recording") {
+			discardDialog.current?.showModal()
+			return
+		}
 		onBack()
 	}
 
@@ -66,6 +70,7 @@ export default function PracticePage({ initialPassageId, onBack }: PracticePageP
 					type="button"
 					className="back-to-lessons"
 					aria-label="Back to lessons"
+					aria-haspopup={status === "recording" ? "dialog" : undefined}
 					onClick={handleBackToLessons}
 					disabled={status === "starting" || status === "uploading"}
 				>
@@ -82,6 +87,31 @@ export default function PracticePage({ initialPassageId, onBack }: PracticePageP
 					</p>
 				</div>
 			</header>
+
+			{status === "recording" && (
+				<dialog
+					ref={discardDialog}
+					className="discard-dialog"
+					aria-labelledby="discard-title"
+					aria-describedby="discard-description"
+					onClick={event => {
+						if (event.target === event.currentTarget) event.currentTarget.close()
+					}}
+				>
+					<form method="dialog">
+						<svg width="36" height="36" viewBox="0 0 32 32" fill="none" stroke="currentColor"
+							strokeWidth="5" strokeLinecap="round" aria-hidden="true">
+							<path d="M4 14v4M12 9v14M20 4v24M28 12v8" />
+						</svg>
+						<h2 id="discard-title">Discard this recording?</h2>
+						<p id="discard-description">You’ll lose this take if you go back to lessons.</p>
+						<button type="submit" className="keep-recording">Keep recording</button>
+						<button type="button" className="discard-recording" onClick={onBack}>
+							Discard recording
+						</button>
+					</form>
+				</dialog>
+			)}
 
 			<section className="practice-card">
 				<h2 className="practice-card-title">Reading passage</h2>
