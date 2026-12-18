@@ -1,4 +1,4 @@
-# AccentCoach design references
+# AccentSteps design references
 
 ## Before and after recording
 
