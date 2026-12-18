@@ -2,6 +2,7 @@ import assert from "node:assert/strict"
 import { execFileSync, spawn } from "node:child_process"
 import { once } from "node:events"
 import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs"
+import { createServer } from "node:http"
 import { join, resolve } from "node:path"
 import { createInterface } from "node:readline"
 import test from "node:test"
@@ -12,11 +13,12 @@ const executable = process.platform === "win32" ? "ffmpeg.exe" : "ffmpeg"
 const local = join(api, ".tools", executable)
 const ffmpeg = process.env.FFmpeg__Path || (existsSync(local) ? local : executable)
 
-// Use a temporary content root and explicitly disable credentials so tests never call Azure.
-async function startApi(t, root) {
+// Override developer credentials and send any coaching requests to the local test server.
+async function startApi(t, root, openAIEndpoint = "") {
     const server = spawn("dotnet", [
         dll, "--urls", "http://127.0.0.1:0", "--contentRoot", root,
         "--FFmpeg:Path", ffmpeg, "--AzureSpeech:Key=", "--AzureSpeech:Region=",
+        `--OpenAI:Key=${openAIEndpoint ? "test-only" : ""}`, `--OpenAI:Endpoint=${openAIEndpoint}`,
     ], { cwd: root, windowsHide: true, stdio: ["ignore", "pipe", "inherit"] })
     const exited = once(server, "exit")
     t.after(async () => {
@@ -81,7 +83,27 @@ test("POST /recordings saves the original, PCM WAV and passage without Azure", {
 })
 
 test("POST /feedback identifies the weakest sound in a scored word", { timeout: 30000 }, async t => {
-    const url = await startApi(t, mkdtempSync(join(api, "obj/feedback-test-")))
+    const requests = []
+    const tip = "Practise the final vowel slowly."
+    const mock = createServer(async (req, res) => {
+        let body = ""
+        req.setEncoding("utf8")
+        for await (const chunk of req) body += chunk
+        requests.push({ path: req.url, body: JSON.parse(body) })
+        res.writeHead(200, { "Content-Type": "application/json" })
+        res.end(JSON.stringify({
+            id: "resp_test", object: "response", status: "completed", created_at: 1700000000,
+            output: [{
+                id: "msg_test", type: "message", role: "assistant", status: "completed",
+                content: [{ type: "output_text", text: tip, annotations: [] }],
+            }],
+        }))
+    })
+    mock.listen(0, "127.0.0.1")
+    await once(mock, "listening")
+    t.after(() => mock.close())
+    const endpoint = `http://127.0.0.1:${mock.address().port}/v1`
+    const url = await startApi(t, mkdtempSync(join(api, "obj/feedback-test-")), endpoint)
     const post = focusWord => fetch(url + "/feedback", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -94,9 +116,14 @@ test("POST /feedback identifies the weakest sound in a scored word", { timeout: 
 
     const result = await post(focusWord)
     assert.equal(result.status, 200)
-    assert.deepEqual(await result.json(), { word: "three", accuracy: 64, weakestPhoneme: focusWord.phonemes[2] })
+    assert.deepEqual(await result.json(), {
+        word: "three", accuracy: 64, weakestPhoneme: focusWord.phonemes[2], feedback: tip,
+    })
+    assert.equal(requests[0].path, "/v1/responses")
+    assert.match(requests[0].body.input[0].content[0].text, /three.*\/i\//)
     const noSounds = await post({ ...focusWord, phonemes: [] })
-    assert.equal((await noSounds.json()).weakestPhoneme, null)
+    assert.deepEqual(await noSounds.json(), { word: "three", accuracy: 64, weakestPhoneme: null, feedback: null })
+    assert.equal(requests.length, 1)
     const zero = { phoneme: "θ", accuracy: 0 }
     const zeroScore = await post({ ...focusWord, phonemes: [zero] })
     assert.deepEqual((await zeroScore.json()).weakestPhoneme, zero)
@@ -105,4 +132,5 @@ test("POST /feedback identifies the weakest sound in a scored word", { timeout: 
     assert.equal((await post({ ...focusWord, accuracy: 6400 })).status, 400)
     assert.equal((await post({ ...focusWord, phonemes: [{ phoneme: "θ" }] })).status, 400)
     assert.equal((await post({ ...focusWord, accuracy: undefined })).status, 400)
+    assert.equal(requests.length, 2)
 })

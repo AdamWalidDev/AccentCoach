@@ -4,3 +4,19 @@ GET {{AccentCoach.Api_HostAddress}}/weatherforecast/
 Accept: application/json
 
 ###
+
+POST https://localhost:7269/feedback
+Content-Type: application/json
+
+{
+  "focusWord": {
+    "word": "three",
+    "accuracy": 64,
+    "errorType": "Mispronunciation",
+    "phonemes": [
+      { "phoneme": "θ", "accuracy": 32 },
+      { "phoneme": "ɹ", "accuracy": 88 },
+      { "phoneme": "i", "accuracy": 95 }
+    ]
+  }
+}

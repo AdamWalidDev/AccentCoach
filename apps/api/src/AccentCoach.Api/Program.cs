@@ -9,6 +9,7 @@ builder.Services.AddAntiforgery();
 
 builder.Services.AddSingleton<AudioConverter>();
 builder.Services.AddScoped<SpeechRecognitionService>();
+builder.Services.AddScoped<FeedbackService>();
 
 var app = builder.Build();
 
