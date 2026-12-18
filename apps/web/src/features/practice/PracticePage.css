@@ -42,9 +42,100 @@
     }
 }
 
-.main-content .back-to-lessons:focus-visible {
+.main-content .back-to-lessons:focus-visible,
+.discard-dialog button:focus-visible {
     outline: 3px solid #0b132b;
     outline-offset: 3px;
+}
+
+html:has(.discard-dialog[open]) {
+    overflow: hidden;
+}
+
+.discard-dialog {
+    width: min(440px, 100% - 40px);
+    max-height: calc(100dvh - 32px);
+    padding: 0;
+    border: 0;
+    border-radius: 20px;
+    background: #fff8ee;
+    color: #0b132b;
+    box-shadow: 0 16px 48px rgb(11 19 43 / 24%);
+    text-align: center;
+    overscroll-behavior: contain;
+}
+
+.discard-dialog::backdrop {
+    background: rgb(11 19 43 / 58%);
+}
+
+.discard-dialog form {
+    display: grid;
+    gap: 10px;
+    padding: clamp(20px, 5vw, 28px);
+    padding-bottom: 16px;
+    font-size: 1.0625rem;
+}
+
+.discard-dialog svg {
+    justify-self: center;
+    padding: 14px;
+    border-radius: 50%;
+    background: #ffe1c6;
+    color: #ed4907;
+}
+
+.discard-dialog h2 {
+    margin: 0;
+    color: inherit;
+    font-size: clamp(1.25rem, 5.8vw, 1.5rem);
+    font-weight: 750;
+}
+
+.discard-dialog p {
+    max-width: 28ch;
+    margin: 0 auto 8px;
+    line-height: 1.4;
+    text-wrap: balance;
+}
+
+.discard-dialog button {
+    margin: 0;
+    border-radius: 10px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.discard-dialog .keep-recording {
+    background: #d54000;
+    color: white;
+}
+
+.discard-dialog .discard-recording {
+    background: transparent;
+    color: #af2212;
+}
+
+@media (height < 400px) {
+    .discard-dialog form {
+        gap: 6px;
+        padding-block: 12px;
+    }
+
+    .discard-dialog svg {
+        padding: 8px;
+    }
+}
+
+@media (hover: hover) {
+    .discard-dialog .keep-recording:hover {
+        background: #a63309;
+    }
+
+    .discard-dialog .discard-recording:hover {
+        background: #ffe1c6;
+    }
 }
 
 .main-content .next-passage {
