@@ -31,6 +31,25 @@ function formatTime(seconds: number): string {
     return `${minutes}:${remainingSeconds.toString().padStart(2, "0")}`
 }
 
+function RecordingTimer() {
+    const [elapsedSeconds, setElapsedSeconds] = useState(0)
+
+    useEffect(() => {
+        const startedAt = performance.now()
+        const interval = window.setInterval(() => {
+            setElapsedSeconds(Math.floor((performance.now() - startedAt) / 1000))
+        }, 250)
+
+        return () => window.clearInterval(interval)
+    }, [])
+
+    return (
+        <span className="recording-timer" role="timer" aria-label="Recording time">
+            {formatTime(elapsedSeconds)}
+        </span>
+    )
+}
+
 export default function PassageRecorder({ passage, hasAssessment, status, onStatusChange, onWordScores, children }: PassageRecorderProps) {
     const recorderRef = useRef<MediaRecorder | null>(null)
     const audioRef = useRef<HTMLAudioElement>(null)
@@ -226,7 +245,12 @@ export default function PassageRecorder({ passage, hasAssessment, status, onStat
             )}
             <div className={`recorder-actions${audioBlob ? " has-recording" : ""}`}>
                 {!audioBlob && children}
-                {!audioBlob && <IdleWaveform stream={isRecording ? microphoneStream : null} />}
+                {!audioBlob && (
+                    <div className="idle-waveform">
+                        <IdleWaveform stream={isRecording ? microphoneStream : null} />
+                        {isRecording && <RecordingTimer />}
+                    </div>
+                )}
                 <button
                     type="button"
                     onClick={isRecording ? handleStopRecording : handleStartRecording}

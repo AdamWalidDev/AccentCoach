@@ -215,9 +215,11 @@ html:has(.discard-dialog[open]) {
 
 .idle-waveform {
     flex: 0 0 100%;
-    display: flex;
-    justify-content: center;
-    padding-block: 32px;
+    display: grid;
+    justify-items: center;
+    /* Reserve the timer row so starting a take doesn't shift the controls. */
+    grid-template-rows: auto minmax(32px, auto);
+    padding-top: 32px;
 }
 
 .idle-waveform svg {
@@ -225,6 +227,13 @@ html:has(.discard-dialog[open]) {
     width: min(100%, 320px);
     height: auto;
     color: #f34708;
+}
+
+.recording-timer {
+    align-self: center;
+    font-size: 1.125rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
 }
 
 .main-content .recorder-section button {
