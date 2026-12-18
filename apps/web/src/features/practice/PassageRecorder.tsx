@@ -16,6 +16,7 @@ export type WordScore = {
 type Recording = { audio: Blob; passage: string }
 type PassageRecorderProps = {
     passage: string
+    hasAssessment: boolean
     status: RecorderStatus
     onStatusChange: (status: RecorderStatus) => void
     onWordScores: (scores: WordScore[]) => void
@@ -30,7 +31,7 @@ function formatTime(seconds: number): string {
     return `${minutes}:${remainingSeconds.toString().padStart(2, "0")}`
 }
 
-export default function PassageRecorder({ passage, status, onStatusChange, onWordScores, children }: PassageRecorderProps) {
+export default function PassageRecorder({ passage, hasAssessment, status, onStatusChange, onWordScores, children }: PassageRecorderProps) {
     const recorderRef = useRef<MediaRecorder | null>(null)
     const audioRef = useRef<HTMLAudioElement>(null)
     const [audioUrl, setAudioUrl] = useState("")
@@ -173,9 +174,9 @@ export default function PassageRecorder({ passage, status, onStatusChange, onWor
             )}
             {audioBlob && audioUrl && (
                 <>
-                    {uploadsEnabled && (
-                        <button onClick={handleUpload} disabled={!audioBlob || status !== "idle"}>
-                            {status === "uploading" ? "Uploading…" : "Upload Recording"}
+                    {uploadsEnabled && !hasAssessment && (
+                        <button type="button" className="upload-recording" onClick={handleUpload} disabled={status !== "idle"}>
+                            {status === "uploading" ? "Uploading…" : "Upload for feedback"}
                         </button>
                     )}
                     <h2>Your Recording</h2>

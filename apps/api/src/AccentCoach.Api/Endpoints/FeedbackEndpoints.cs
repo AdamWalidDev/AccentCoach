@@ -8,7 +8,7 @@ public static class FeedbackEndpoints
 {
 	public static void MapFeedbackEndpoints(this WebApplication app)
 	{
-		app.MapPost("/feedback", (FeedbackRequest request) =>
+		app.MapPost("/feedback", async (FeedbackRequest request, FeedbackService feedbackService) =>
 		{
 			var focusWord = request.FocusWord;
 			if (focusWord is null || string.IsNullOrWhiteSpace(focusWord.Word))
@@ -24,7 +24,13 @@ public static class FeedbackEndpoints
 			}
 
 			var weakestPhoneme = phonemes.MinBy(sound => sound.Accuracy);
-			return Results.Ok(new { focusWord.Word, focusWord.Accuracy, weakestPhoneme });
+			string? feedback = null;
+			if (weakestPhoneme is not null)
+			{
+				feedback = await feedbackService.GenerateFeedbackAsync(focusWord.Word, weakestPhoneme.Phoneme);
+			}
+
+			return Results.Ok(new { focusWord.Word, focusWord.Accuracy, weakestPhoneme, feedback });
 		});
 	}
 }
