@@ -20,11 +20,26 @@
 }
 
 .main-content .back-to-lessons {
-    align-self: flex-start;
-    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin: 0 0 0 -4px;
+    padding: 0 8px 0 0;
     background-color: transparent;
-    color: #0b132b;
+    color: inherit;
+    font-family: inherit;
+    font-size: 0.9375rem;
+    font-weight: 500;
+}
+
+.main-content .back-to-lessons:enabled {
     cursor: pointer;
+}
+
+@media (hover: hover) {
+    .main-content .back-to-lessons:enabled:hover {
+        color: #c73b06;
+    }
 }
 
 .main-content .back-to-lessons:focus-visible {
@@ -132,24 +147,35 @@
 }
 
 .lesson-banner {
+    --banner-fade: linear-gradient(to right, #fff6eb 25%, transparent 54%);
     background-color: #fff6eb;
+    background-repeat: no-repeat;
+    background-size: cover, 76% auto;
+    background-position: right 30%;
     color: #0b132b;
-    padding: 20px;
+    padding: clamp(12px, 2vw, 24px) clamp(20px, 3vw, 36px) clamp(28px, 3vw, 40px);
     text-align: left;
     margin-inline: -16px;
 }
 
-.lesson-banner h1 {
-    color: inherit;
-    font-size: 1.75rem;
-    font-weight: 700;
-    margin: 6px 0;
+@media (width < 620px) {
+    .lesson-banner {
+        /* Fade the 3:1 illustration at its top edge and behind the text. */
+        --banner-fade:
+            radial-gradient(ellipse 19rem 10rem at left 24px, #fff6eb 61%, transparent),
+            linear-gradient(#fff6eb, transparent 21%);
+        background-size: cover, 100% 33.33vw, 100% auto;
+        background-position: right bottom;
+        padding: 6px 20px 46px;
+    }
 }
 
-.lesson-label {
-    color: #c73b06;
-    font-size: 0.875rem;
+.lesson-banner h1 {
+    color: inherit;
+    font-size: clamp(1.75rem, 3.8vw, 2.4rem);
     font-weight: 700;
+    line-height: 1.15;
+    margin: 0 0 6px;
 }
 
 .lesson-meta {
@@ -244,13 +270,8 @@
         align-items: start;
     }
 
-    .main-content .back-to-lessons,
     .lesson-banner {
         grid-column: 1 / -1;
-    }
-
-    .main-content .back-to-lessons {
-        justify-self: start;
     }
 }
 

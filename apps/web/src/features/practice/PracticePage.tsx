@@ -51,32 +51,36 @@ export default function PracticePage({ initialPassageId, onBack }: PracticePageP
 		setPassageIndex(i => (i + 1) % passages.length)
 	}
 
+	function handleBackToLessons() {
+		if (status === "recording" && !window.confirm("Discard this recording and return to lessons?")) return
+		onBack()
+	}
+
 	return (
 		<main className="main-content">
-			<button
-				type="button"
-				className="back-to-lessons"
-				onClick={onBack}
-				disabled={status !== "idle"}
-			>
-				<span aria-hidden="true">←</span> Back to lessons
-			</button>
 			<header
 				className="lesson-banner"
-				aria-live="polite"
-				aria-atomic="true"
-				style={{
-					backgroundImage: `url(/images/${passage.image})`,
-					backgroundSize: "contain",
-					backgroundPosition: "right bottom",
-					backgroundRepeat: "no-repeat",
-				}}
+				style={{ backgroundImage: `var(--banner-fade), url(/images/${passage.image})` }}
 			>
-				<p className="lesson-label">DAILY PRACTICE</p>
-				<h1>{passage.title}</h1>
-				<p className="lesson-meta">
-					{passage.difficulty} <span aria-hidden="true">•</span> {wordCount} {wordCount === 1 ? "word" : "words"}
-				</p>
+				<button
+					type="button"
+					className="back-to-lessons"
+					aria-label="Back to lessons"
+					onClick={handleBackToLessons}
+					disabled={status === "starting" || status === "uploading"}
+				>
+					<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+						strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+						<path d="m15 5-7 7 7 7" />
+					</svg>
+					Lessons
+				</button>
+				<div aria-live="polite" aria-atomic="true">
+					<h1>{passage.title}</h1>
+					<p className="lesson-meta">
+						{passage.difficulty} <span aria-hidden="true">•</span> {wordCount} {wordCount === 1 ? "word" : "words"}
+					</p>
+				</div>
 			</header>
 
 			<section className="practice-card">
