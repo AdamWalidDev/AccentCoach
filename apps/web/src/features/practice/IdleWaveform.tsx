@@ -24,21 +24,19 @@ export default function IdleWaveform({ stream }: { stream: MediaStream | null })
     }, [stream])
 
     return (
-        <div className="idle-waveform">
-            <svg ref={svgRef} viewBox="0 0 300 96" aria-hidden="true" focusable="false">
-                {idleBarHeights.map((height, index) => (
-                    <rect
-                        key={index}
-                        x={index * 20 + 5}
-                        y={(96 - height) / 2}
-                        width="10"
-                        height={height}
-                        rx="5"
-                        fill="currentColor"
-                        fillOpacity={height / 80}
-                    />
-                ))}
-            </svg>
-        </div>
+        <svg ref={svgRef} viewBox="0 0 300 96" aria-hidden="true" focusable="false">
+            {idleBarHeights.map((height, index) => (
+                <rect
+                    key={index}
+                    x={index * 20 + 5}
+                    y={(96 - height) / 2}
+                    width="10"
+                    height={height}
+                    rx="5"
+                    fill="currentColor"
+                    fillOpacity={height / 80}
+                />
+            ))}
+        </svg>
     )
 }
