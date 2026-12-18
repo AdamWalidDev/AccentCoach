@@ -29,11 +29,6 @@
   white-space: nowrap;
 }
 
-.lesson-selection-header .lesson-brand-mark {
-  flex-shrink: 0;
-  color: #ff5100;
-}
-
 .lesson-selection-header .lesson-accent-indicator {
   display: block;
   flex-shrink: 0;

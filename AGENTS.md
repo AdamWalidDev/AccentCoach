@@ -1,4 +1,4 @@
-# AccentCoach
+# AccentSteps
 
 ## MVP scope
 

@@ -23,21 +23,8 @@ export default function LessonSelectionPage({
     <div className="lesson-selection-page">
       <header className="lesson-selection-header">
         <div className="lesson-brand">
-          <svg
-            className="lesson-brand-mark"
-            width="32"
-            height="32"
-            viewBox="0 0 36 36"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="4"
-            strokeLinecap="round"
-            aria-hidden="true"
-            focusable="false"
-          >
-            <path d="M4 15v6M11 9v18M18 3v30M25 9v18M32 15v6" />
-          </svg>
-          <span>AccentCoach</span>
+          <img src="/favicon.svg" alt="" width="32" height="32" />
+          <span>AccentSteps</span>
         </div>
         <img
           className="lesson-accent-indicator"
